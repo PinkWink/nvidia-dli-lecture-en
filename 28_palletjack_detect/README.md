@@ -11,6 +11,7 @@
 ### Creating the virtual environment (once)
 
 ```bash
+sudo apt install python3-venv
 python3 -m venv ~/yolo_venv
 ~/yolo_venv/bin/pip install ultralytics
 ~/yolo_venv/bin/python -c "import torch, ultralytics; print(torch.__version__, torch.cuda.is_available(), ultralytics.__version__)"
@@ -20,6 +21,7 @@ python3 -m venv ~/yolo_venv
 2.15.0+cu132 True 8.4.192
 ```
 
+- `python3-venv` is the Ubuntu package that lets Python make virtual environments. It is needed only once (skipped if already installed).
 - A **virtual environment** is a folder that holds Python packages separately. YOLO (ultralytics) installs its own version of PyTorch, so it is kept apart from the Python of Isaac Sim.
 - The `True` in the middle means the GPU can be used.
 - The download is several GB. On the lesson PC it was installed in October 2026 (the folder was 5.9 GB then), and the output above shows the versions of that environment. Installing now gives newer versions.
