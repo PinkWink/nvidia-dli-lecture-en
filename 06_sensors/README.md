@@ -110,4 +110,4 @@ Result: The lidar sees nothing. Without colliders on the obstacles, the beams pa
 | `--gui` | Opens a window | |
 | `--save USD` | Saves the scene before Play to a file | |
 
-- Next: 7. Sending Data over ROS 2 (coming soon)
+- Next: [7. Sending Data over ROS 2](../07_ros2/README.md)
