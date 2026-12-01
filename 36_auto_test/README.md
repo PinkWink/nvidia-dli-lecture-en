@@ -354,16 +354,15 @@ python3 36_auto_test/nav_test.py --trials 12 --out work/nav_test_result.json
 
 ```text
 Trials: 12, pass criterion: arrived + within 10 cm of the goal
-  1  Start → Across from HQ arrived   15.3 s  to goal   8.2 cm  estimate error  5.5 cm  →  pass
-  2  Across from HQ → Start arrived   17.1 s  to goal   6.5 cm  estimate error  5.5 cm  →  pass
-  3  Start → Intersection   arrived    9.8 s  to goal   7.7 cm  estimate error  1.6 cm  →  pass
+  1  Start → Across from HQ arrived   17.9 s  to goal   8.6 cm  estimate error  6.1 cm  →  pass
+  2  Across from HQ → Start arrived   22.6 s  to goal   3.6 cm  estimate error  7.8 cm  →  pass
+  3  Start → Intersection   arrived    9.1 s  to goal   9.0 cm  estimate error  1.8 cm  →  pass
 ...
-  9  Start → Intersection   arrived    9.1 s  to goal  11.0 cm  estimate error  1.9 cm  →  fail
-...
+ 12  Start → Intersection   arrived    9.3 s  to goal  10.0 cm  estimate error  3.3 cm  →  fail
 Passed 11/12 (92%)
-  Start → Across from HQ passed 4/4  arrived 4/4  mean 14.8 s  mean to goal 7.4 cm
-  Across from HQ → Start passed 4/4  arrived 4/4  mean 20.8 s  mean to goal 6.5 cm
-  Start → Intersection   passed 3/4  arrived 4/4  mean 9.6 s  mean to goal 8.7 cm
+  Start → Across from HQ passed 4/4  arrived 4/4  mean 16.5 s  mean to goal 7.1 cm
+  Across from HQ → Start passed 4/4  arrived 4/4  mean 24.4 s  mean to goal 4.8 cm
+  Start → Intersection   passed 3/4  arrived 4/4  mean 9.2 s  mean to goal 9.5 cm
 Result saved: work/nav_test_result.json
 ```
 
@@ -373,7 +372,8 @@ Result saved: work/nav_test_result.json
 
 ### Reading it
 
-- In all 12 trials Nav2 said "arrived". Of those, trial 9 actually stopped 11.0 cm away and was judged a fail.
+- This is the run recorded for the video (December 2, 2026). In all 12 trials Nav2 said "arrived". Of those, trial 12 stopped just over 10 cm away (printed as 10.0 cm) and was judged a fail.
+- In an earlier run it was trial 9, at 11.0 cm. Which trial fails changes from run to run; in both runs the Intersection route stopped the farthest on average.
 - The goal tolerance of Nav2 is 8 cm. Nav2 judges arrival by **the position it estimates**, so the true position can be off by the estimate error on top of that.
 - This is a failure that does not show when trying once or twice by hand.
 
@@ -381,10 +381,10 @@ Result saved: work/nav_test_result.json
 
 | Condition | Trials | Nav2 arrived | Passed (within 10 cm) | True distance to the goal |
 |---|---|---|---|---|
-| Start position fixed | 33 | 33 | 32 | 3.2 to 11.0 cm |
+| Start position fixed | 45 | 45 | 43 | 3.2 to 11.0 cm |
 | Start position shifted by up to 5 cm | 18 | 18 | 18 | 2.9 to 8.9 cm |
 
-- The 33 fixed trials = two runs of 12 + three runs of 3 (one of those runs with a window open).
+- The 45 fixed trials = three runs of 12 (the last one is the run of the video) + three runs of 3 (one of those runs with a window open).
 - No trial was aborted or timed out.
 
 ### Shifting the start position
@@ -411,14 +411,14 @@ sed 's/xy_goal_tolerance: 0.08/xy_goal_tolerance: 0.14/' 18_pinky_nav2/nav2_para
 ### Changing it to 0.14
 
 ```text
-Passed 0/12 (0%)
-  Start → Across from HQ passed 0/4  arrived 4/4  mean 14.4 s  mean to goal 11.6 cm
-  Across from HQ → Start passed 0/4  arrived 4/4  mean 20.3 s  mean to goal 11.2 cm
-  Start → Intersection   passed 0/4  arrived 4/4  mean 8.6 s  mean to goal 14.4 cm
+Passed 4/12 (33%)
+  Start → Across from HQ passed 1/4  arrived 4/4  mean 13.8 s  mean to goal 10.6 cm
+  Across from HQ → Start passed 3/4  arrived 4/4  mean 20.4 s  mean to goal 8.6 cm
+  Start → Intersection   passed 0/4  arrived 4/4  mean 8.6 s  mean to goal 15.3 cm
 ```
 
-- Nav2 said "arrived" in all 12 trials, but the robot actually stopped 10.1 to 15.6 cm away.
-- In a separate run of 6 trials, 2 were within 10 cm (9.0 · 9.7 cm). Together that is 2 passes out of 18.
+- This is the run of the video. Nav2 said "arrived" in all 12 trials, but the robot actually stopped 6.9 to 16.4 cm away, and only 4 were within 10 cm.
+- In earlier runs it was 0 of 12 (10.1 to 15.6 cm) and 2 of 6. Together that is 6 passes out of 30.
 
 ### Changing it to 0.25 (the official value): it does not start moving
 
@@ -434,7 +434,7 @@ Passed 0/12 (0%)
 
 | Goal tolerance | Minimum lookahead distance | Result |
 |---|---|---|
-| 0.14 | 0.15 | Starts and arrives (18 trials) |
+| 0.14 | 0.15 | Starts and arrives (30 trials) |
 | 0.16 | 0.15 | Does not start (6 trials) |
 | 0.25 | 0.15 | Does not start (6 trials) |
 | 0.25 | 0.30 | Starts and arrives (6 trials, stops at 17 to 24 cm) |
