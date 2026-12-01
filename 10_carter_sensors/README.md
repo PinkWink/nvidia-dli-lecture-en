@@ -149,4 +149,4 @@ Result: Nova Carter carries Camera × 12 · IMU × 5 · Lidar (RTX) × 3.
 | `--gui` | Opens a window |
 | `--save USD` | Saves the scene before Play |
 
-- Next: 11. Importing Your Own Robot: Pinky Pro (Writing the URDF · Import · Motors) (coming soon)
+- Next: [11. Importing Your Own Robot: Pinky Pro](../11_pinky_import/README.md)
