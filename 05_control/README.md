@@ -80,7 +80,7 @@ Result: v = 1 m/s, ω = 0 rad/s for 3 s → position (2.78, -0.00) m, yaw -0.1°
 |---|---|
 | (none) v = 1 m/s | 2.78 m forward in 3 seconds |
 | `--linear 0 --angular 1` | 11.0° to the left in 3 seconds (yaw + = left) |
-| `--linear -1 --seconds 2` | 1.62 m backward in 2 seconds |
+| `--linear -1 --seconds 2` | 1.67 m backward in 2 seconds |
 
 - Turning in place makes the wheels slip sideways and judder, so the value can vary a little (on the PC used for the lessons: 11~17°).
 
