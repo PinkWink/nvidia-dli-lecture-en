@@ -1,0 +1,17 @@
+# The name tag of the extension. Isaac Sim reads this file to know what to load and how
+[package]
+version = "0.1.0"
+title = "PinkLAB Cup Tools"
+description = "A window that rearranges the cups on the drink stand with buttons (Lesson 51)"
+category = "Simulation"
+keywords = ["pinklab", "lecture"]
+
+[dependencies]
+"omni.ui" = {}                # windows and buttons
+"omni.usd" = {}               # the open scene
+"omni.kit.commands" = {}      # commands that can be undone
+"omni.kit.menu.utils" = {}    # adding items to the top menu
+"omni.kit.property.usd" = {}  # where the command that selects a Variant (SelectVariantPrim) lives
+
+[[python.module]]
+name = "pinklab.cup_tools"    # the Python module to load: pinklab/cup_tools/ in the same folder

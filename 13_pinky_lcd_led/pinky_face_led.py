@@ -70,11 +70,11 @@ def new_material(stage, path):
 
 
 def add_screen(stage, image):
-    """Screen: put a plane that can carry an image in front of the glass, and set the face image on a self-lit (Emission) material."""
+    """Screen: a plane in front of the glass; the face image goes on a self-lit material."""
     omni.kit.commands.execute("CreateMeshPrimWithDefaultXform", prim_type="Plane", prim_path=LCD,
                               select_new_prim=False, prepend_default_prim=False)
-    # The plane starts lying flat like the ground (normal +Z). Rotate it upright so it faces forward (+X).
-    # Written here as 90° about X → 90° about Z (USD rotateXYZ); the Orient field in the GUI shows the same rotation as (90, 90, 0).
+    # The plane starts flat like the ground (normal +Z). Stand it up to face +X.
+    # 90° about X → 90° about Z (USD rotateXYZ); the GUI Orient field shows (90, 90, 0).
     set_pose(stage.GetPrimAtPath(LCD), translate=LCD_POSITION, rotate_xyz=(90.0, 0.0, 90.0), scale=(*LCD_SIZE, 1.0))
     material, shader = new_material(stage, LCD_MATERIAL)
     shader.CreateInput("enable_emission", Sdf.ValueTypeNames.Bool).Set(True)
