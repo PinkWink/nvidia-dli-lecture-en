@@ -104,8 +104,8 @@ cd ~/nvidia-dli-lecture
 ```text
 Ran 256 pendulums from the hanging pose for 8 seconds. (delay 40 ms, friction x1.0, sensor noise on)
   Pendulums that stood up: 0 (0 %)
-  Pendulums standing at the end: 9
-  Farthest arm angle: mean 108°, max 117°
+  Pendulums standing at the end: 18
+  Farthest arm angle: mean 94°, max 130°
 ```
 
 - Not a single one is stood up. This is the policy that stood up all 256 when there was no delay.
@@ -114,19 +114,20 @@ Ran 256 pendulums from the hanging pose for 8 seconds. (delay 40 ms, friction x1
 
 | Condition | Pendulums that stood up (out of 256) | Time to stand up (mean) |
 |---|---|---|
-| Nothing added | 256 | 1.43 s |
-| Sensor noise only | 256 | 1.49 s |
-| Delay 20 ms only | 256 | 2.84 s |
-| Delay 20 ms + sensor noise | 173 (68 %) | 4.45 s |
+| Nothing added | 256 | 1.16 s |
+| Sensor noise only | 256 | 1.17 s |
+| Delay 20 ms only | 0 | — |
+| Delay 20 ms + sensor noise | 79 (31 %) | 5.65 s |
 | Delay 40 ms only | 0 | — |
 | Delay 40 ms + sensor noise | 0 | — |
-| Friction x0.5 only | 256 | 1.27 s |
-| Friction x1.5 only | 256 | 1.62 s |
+| Friction x0.5 only | 256 | 4.77 s |
+| Friction x1.5 only | 256 | 2.13 s |
 
 ### What is the weak point
 
-- It is the **delay**. At 20 ms it becomes twice as slow, and at 40 ms it collapses.
-- With half or 1.5 times the friction, all of them still stand up. Sensor noise alone does not make it collapse either.
+- It is the **delay**. Already at 20 ms almost none stand up.
+- With half or 1.5 times the friction, all of them still stand up, but more slowly. Sensor noise alone changes almost nothing.
+- With a 20 ms delay, a few more stood up with sensor noise (79) than without it (0). The noise is random, so numbers like this change from run to run.
 - The policy learned on the assumption that "commands arrive at once". When they arrive late, the fine adjustments at the moment of standing up fall out of step.
 
 ## 4. Training Again with the Imperfections
@@ -148,83 +149,80 @@ Ran 256 pendulums from the hanging pose for 8 seconds. (delay 40 ms, friction x1
 ### Time taken
 
 ```text
-              Mean episode upright: 0.9227
-Training time: 1631 s
+              Mean episode upright: 0.9358
+Training time: 1670 s
 ```
 
-- 27 minutes 11 seconds for 2,000 iterations on the lesson PC. Another Isaac Sim window was open for a few minutes during training, so it would be a little shorter when run alone.
+- 27 minutes 50 seconds for 2,000 iterations on the lesson PC.
 
 ### Training curve
 
-- Lesson 32 passed 0.9 at about iteration 250. Here it takes 600. It is a harder problem.
-- **It collapses badly near iteration 1,000** and then comes back up. Training does not always only get better.
-
-### 600 iterations were not enough
-
-- At first it was trained for only 600 iterations, as in Lesson 32. The uprightness ended at 0.77, and with a 40 ms delay only 3 of 256 stood up.
-- The curve above is the same command run again for 2,000 iterations. In this run, the policy of iteration 500 already stood up all 256.
-- The result of training differs on every run. This environment does not fix the random seed.
+- Lesson 32 passed 0.9 at about iteration 140. Here it takes about 200, and it keeps wobbling afterwards. It is a harder problem.
+- **The curve does not only go up.** Near iteration 1,575 it dropped to 0.79 and then came back.
+- The result of training differs on every run. This environment does not fix the random seed. In an earlier run on the lesson PC the curve collapsed near iteration 1,000, and the policies saved there could not stand up a single pendulum.
 
 ## 5. Choosing a Policy
 
 ### Intermediate policies: delay 40 ms + sensor noise
 
 ```bash
-~/IsaacLab/isaaclab.sh -p 32_pinklab_pendulum/play.py --headless --num_envs 256 --seconds 8 --delay 40 --sensor_noise --checkpoint work/pendulum_logs/myfolder_realistic/model_800.pt
+~/IsaacLab/isaaclab.sh -p 32_pinklab_pendulum/play.py --headless --num_envs 256 --seconds 8 --delay 40 --sensor_noise --checkpoint work/pendulum_logs/myfolder_realistic/model_500.pt
 ```
 
 | Policy | Pendulums that stood up (out of 256) | Time to stand up (mean) | Farthest arm angle (mean / max) |
 |---|---|---|---|
-| `model_500.pt` | 256 | 2.66 s | 74° / 124° |
-| `model_600.pt` | 252 | 2.94 s | 90° / 126° |
-| `model_700.pt` | 256 | 2.01 s | 88° / 126° |
-| `model_800.pt` | 256 | 1.88 s | 84° / 128° |
-| `model_900.pt` | 0 | — | 130° / 130° |
-| `model_1000.pt` | 0 | — | 130° / 130° |
-| `model_1500.pt` | 144 | 3.08 s | 105° / 130° |
-| `model_1999.pt` | 256 | 2.35 s | 130° / 130° |
+| `model_500.pt` | 256 | 2.33 s | 59° / 70° |
+| `model_600.pt` | 256 | 1.32 s | 68° / 84° |
+| `model_700.pt` | 252 | 2.41 s | 69° / 72° |
+| `model_800.pt` | 256 | 1.33 s | 72° / 91° |
+| `model_900.pt` | 256 | 1.51 s | 74° / 77° |
+| `model_1000.pt` | 256 | 2.32 s | 77° / 79° |
+| `model_1500.pt` | 256 | 1.52 s | 67° / 71° |
+| `model_1999.pt` | 256 | 1.78 s | 88° / 127° |
 
 ### The last one is not the best
 
-- `model_900` and `model_1000` do not stand up a single one. This is when the curve collapsed.
-- The last one, `model_1999`, stands up all of them, but **every pendulum sends the arm to 130°**. This motion goes beyond the limit (125°) and hits the brake. It would be hard to use on the real device.
+- Under this one condition almost every policy stands up all 256.
+- But the last one, `model_1999`, swings the arm widest: 88° on average, and up to 127°. The limit is 125°, so some pendulums hit the brake. That would be hard to use on the real device.
 - So several policies are saved, evaluated, and one is chosen.
 
-### Three policies under several conditions
+### Four policies under several conditions
 
-| Condition | `model_500` | `model_800` | `model_1999` |
-|---|---|---|---|
-| Nothing added | 256 | 256 | 256 |
-| Delay 20 ms + sensor noise | 256 | 256 | 242 |
-| Delay 40 ms + sensor noise | 256 | 256 | 256 |
-| Delay 40 ms + sensor noise + friction x0.5 | 56 | 249 | 256 |
-| Delay 40 ms + sensor noise + friction x1.5 | 254 | 256 | 256 |
+| Condition | `model_500` | `model_600` | `model_1500` | `model_1999` |
+|---|---|---|---|---|
+| Nothing added | 256 | 256 | 256 | 256 |
+| Delay 20 ms + sensor noise | 256 | 256 | 256 | 256 |
+| Delay 40 ms + sensor noise | 256 | 256 | 256 | 256 |
+| Delay 40 ms + sensor noise + friction x0.5 | 252 | 250 | 242 | 250 |
+| Delay 40 ms + sensor noise + friction x1.5 | 256 | 255 | 256 | 256 |
 
-### Choosing model_800
+| Farthest arm angle (max) over the five conditions | `model_500` | `model_600` | `model_1500` | `model_1999` |
+|---|---|---|---|---|
+| | 91° | 130° | 130° | 103° |
 
-- `model_500` is weak when the friction is low (56).
-- `model_1999` stands them up evenly but sends the arm to the limit.
-- `model_800` stands up 249 (97 %) or more under every condition, and the mean arm angle is 67 to 108°.
-- However, even with `model_800` the maximum arm angle is 127 to 129° under the four conditions with imperfections. Some of the 256 reach the limit.
+### Choosing model_500
+
+- All four stand up 242 (95 %) or more under every condition. The hardest condition is low friction together with the delay.
+- `model_600` and `model_1500` are fast, but under the friction conditions some pendulums send the arm to 130°, beyond the limit.
+- `model_500` stands up 252 (98 %) or more under every condition, and its arm never went beyond 91°. It is slower (2.33 s with the 40 ms delay), but it is the one chosen here.
 
 ## 6. Comparing the Two Policies
 
 ### Under the same conditions
 
-| Condition | Policy of Lesson 32 | `model_800` of this lesson |
+| Condition | Policy of Lesson 32 | `model_500` of this lesson |
 |---|---|---|
-| Nothing added | 256, 1.43 s | 256, 2.12 s |
-| Delay 20 ms + sensor noise | 173, 4.45 s | 256, 1.76 s |
-| Delay 40 ms + sensor noise | 0 | 256, 1.88 s |
+| Nothing added | 256, 1.16 s | 256, 1.60 s |
+| Delay 20 ms + sensor noise | 79, 5.65 s | 256, 1.56 s |
+| Delay 40 ms + sensor noise | 0 | 256, 2.33 s |
 
-- Without imperfections, the policy of Lesson 32 is faster (1.43 s versus 2.12 s). This is because it learned by seeing only that condition.
+- Without imperfections, the policy of Lesson 32 is faster (1.16 s versus 1.60 s). This is because it learned by seeing only that condition.
 - With a delay, this is reversed. The policy that learned through many conditions does not collapse under any of them.
 
 ### 8 seconds with a 40 ms delay
 
-- Left (policy of Lesson 32): the pendulum gets near the top but cannot be caught and keeps rotating.
-- Right (`model_800`): it stands up at 2.5 seconds and holds while wobbling within ±5°.
-- The arm on the right stays near -50°, not at the center. This was also seen in Lesson 32.
+- Policy of Lesson 32: the pendulum gets near the top but cannot be caught and keeps rotating.
+- `model_500`: it stands up after about 2.3 seconds and holds.
 
 ## 7. Limits
 
@@ -232,12 +230,14 @@ Training time: 1631 s
 
 - **It was not tested on the real device.** Everything so far is a comparison inside the simulation.
 - The problem of the arm reaching the limit was not solved. An option that increases the penalty for the arm being off center (`--arm_center_weight`, default 0.02) is provided, but training with other values was not tried.
-- The training is the result of one run (2,000 iterations). Running it again can change when it collapses and which policy numbers are good.
+- The training is the result of one run (2,000 iterations). Running it again changes the curve and which policy numbers are good.
 
 ### Differences from the policy used at the exhibition
 
 - The policy used at the exhibition randomized more things. The handover material says that how late the arm follows a command, the sensor offset, and even the magnitude of gravity were given as ranges.
 - Training was also done for thousands of iterations over several stages. The environment of this lesson carries over only three of those.
+
+> **In the video**: all the numbers in this sheet are from the run recorded on December 2, 2026 on the lesson PC (the Lesson 32 policy is the one trained in the Lesson 32 video). Training and the sensor noise are random, so your numbers will differ.
 
 ## 8. Summary
 
@@ -249,7 +249,7 @@ Training time: 1631 s
 ### What to remember
 
 - **Domain randomization**: values that can differ on the real device are given as ranges for learning.
-- It is a harder problem, so training takes longer and sometimes collapses on the way.
+- It is a harder problem, so training takes longer and the curve does not only go up.
 - **The last policy is not the best.** Save several, evaluate them under several conditions, and choose.
 - Do not look only at "stood up". Also look at motions that would be a problem on the real device, such as whether the arm reaches the limit.
 
