@@ -61,9 +61,9 @@ def quat_x(degrees):
 
 
 def add_mesh(stage, path, shape):
-    """Create > Mesh > Cube · Cylinder. It is the same command as the menu, so the Mesh matches the GUI one down to every point.
+    """Create > Mesh > Cube · Cylinder: the menu's own command, so the Mesh equals the GUI one.
 
-    The Cylinder is not a perfect circle but a 32-sided prism (diameter 1 m · height 1 m, axis Z).
+    Cylinder = a 32-sided prism, not a true circle (diameter 1 m · height 1 m, axis Z).
     """
     omni.kit.commands.execute("CreateMeshPrimWithDefaultXform", prim_type=shape, prim_path=path,
                               select_new_prim=False, prepend_default_prim=False)
