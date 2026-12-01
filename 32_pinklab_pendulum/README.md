@@ -204,7 +204,7 @@ Saved: /home/myname/nvidia-dli-lecture/work/pendulum_logs/2026-12-02_04-44-42
 ### Training curves
 
 - The red line is the first version, and the blue line is with the energy term added.
-- The blue line rises quickly between iterations 150 and 200. This is when it finds how to swing up.
+- The blue line climbs between iterations 50 and 170 (0.5 → 0.9). This is when it finds how to swing up.
 - It can also be viewed with TensorBoard: `~/IsaacLab/isaaclab.sh -p -m tensorboard.main --logdir work/pendulum_logs`
 
 ### Evaluating from the hanging pose
