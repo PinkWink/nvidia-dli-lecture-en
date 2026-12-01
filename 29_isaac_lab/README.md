@@ -100,7 +100,7 @@ Successfully installed isaaclab_rl-0.4.7
 - **skrl** is used for the Cartpole of Lessons 30 to 31, and **rsl_rl** for the pendulum and the quadruped after that.
 - The second line pins skrl to 1.4.3. If you leave it out, skrl 2.x stays. Training then works, but the playback of Lesson 31 stops with `'PPO' object has no attribute 'set_running_mode'` (confirmed on the lesson PC).
 
-> **Installation on the lesson PC**: On the lesson PC it was installed with the commands above on October 25, 2026, and the output above is the record from then. The installation was not redone from scratch this time. The version check line and sections 4 · 5 below were run again on November 20, 2026.
+> **Installation in the video**: The commands above were run again on December 2, 2026, in a fresh Ubuntu container on the lesson PC, and the outputs above are from that run. The Python of Isaac Sim there already held most of the packages, so `--install none` finished in about 20 seconds. On a first install it takes a few minutes.
 
 ## 4. The Included Environments
 
@@ -165,7 +165,7 @@ Successfully installed isaaclab_rl-0.4.7
 
 - These are Cassie, Unitree H1, and Unitree G1.
 
-> **Screenshots**: The screens of section 5 were captured on the lesson PC in October 2026 with the same commands. On November 20, `arms.py` and `quadrupeds.py` were checked again to start without errors. `hands.py` and `bipeds.py` were not run again this time.
+> **In the video**: all four demos were run again with the same commands on December 2, 2026. After the robot models were downloaded once, each demo showed the robots about 15 seconds after the command.
 
 ## 6. Summary
 
