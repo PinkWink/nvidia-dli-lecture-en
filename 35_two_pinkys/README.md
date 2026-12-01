@@ -47,12 +47,13 @@ Subscription count: 2
 
 ### One /cmd_vel moves both robots together
 
-| | Before the command (x, y) | After sending 0.1 m/s on `/cmd_vel` for 5 seconds |
+| | Before the command (x, y) | 5 seconds after 0.1 m/s on `/cmd_vel` |
 |---|---|---|
-| pinky1 | (-1.05, -0.50) | (-1.05, 0.01) |
-| pinky2 | (1.05, 0.50) | (1.05, -0.01) |
+| pinky1 | (-1.05, -0.50) | (-1.05, 0.00) |
+| pinky2 | (1.05, 0.50) | (1.05, 0.00) |
 
-- Each of the two robots went 0.5 m forward. There is no way to move only one.
+- Each of the two robots went 0.5 m forward in 5 seconds. There is no way to move only one.
+- The robot keeps the last command it received. After the publisher stops, it keeps driving until a zero command is sent or the simulator is stopped.
 - `/odom` and `/tf` also have two publishers. It is impossible to tell which robot's position it is, so Nav2 cannot be used in this state.
 
 ## 2. Namespaces
@@ -311,10 +312,10 @@ Goal finished with status: SUCCEEDED
 
 | | Time taken (four runs) | Distance between the arrival position and the goal |
 |---|---|---|
-| pinky1 | 21 · 22 · 23 · 24 s | 7 cm |
-| pinky2 | 25 · 27 · 30 · 33 s | 4 cm |
+| pinky1 | 21 · 22 · 23 · 24 s (16 s in the video) | 2 cm |
+| pinky2 | 25 · 27 · 30 · 33 s (22 s in the video) | 4 cm |
 
-- Both robots arrived in all four runs. The distance is the value of one of those runs, and the goal tolerance is 8 cm.
+- Both robots arrived in all four runs, and again in the run recorded for the video (December 2, 2026). The distance is from the positions printed in terminal 1 in that run, and the goal tolerance is 8 cm.
 
 ### In motion
 
