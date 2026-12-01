@@ -22,7 +22,7 @@
 | Observation | 4 | 6 | 48 |
 | Action | 1 | 1 | 12 |
 | Reward terms | 5 | 5 | 11 |
-| Training time (without a window) | 36 s | 7 min 54 s | 2 min 54 s |
+| Training time (without a window) | 37 s | 8 min 18 s | 3 min 1 s |
 | Task code | Generator | Written by hand | Included in Isaac Lab |
 
 - The numbers are larger but the flow is the same: training → curves → playback.
@@ -137,10 +137,10 @@ cd ~/IsaacLab
                        Mean reward: 21.24
                Mean episode length: 982.10
                    Total timesteps: 29491200
-Training time: 174.28 seconds
+Training time: 180.63 seconds
 ```
 
-- Lesson PC (RTX 5060 Ti 16 GB): 2 minutes 54 seconds for 300 iterations.
+- Lesson PC (RTX 5060 Ti 16 GB): 3 minutes 1 second for 300 iterations.
 - Episode length 982 (maximum 1,000): the robot lasts the 20 seconds almost without falling.
 
 ### How much walking is that
@@ -210,7 +210,7 @@ ls logs/rsl_rl/anymal_c_flat/
 ```
 
 ```text
-2026-11-20_11-09-35
+2026-12-02_06-39-12
 ```
 
 - Check the name of the folder of the 300-iteration run. On your PC the date and time are different.
@@ -218,7 +218,7 @@ ls logs/rsl_rl/anymal_c_flat/
 ### Playback command
 
 ```bash
-./isaaclab.sh -p scripts/reinforcement_learning/rsl_rl/play.py --task Isaac-Velocity-Flat-Anymal-C-Play-v0 --num_envs 32 --load_run 2026-11-20_11-09-35
+./isaaclab.sh -p scripts/reinforcement_learning/rsl_rl/play.py --task Isaac-Velocity-Flat-Anymal-C-Play-v0 --num_envs 32 --load_run 2026-12-02_06-39-12
 ```
 
 - Give `--load_run` the folder name seen above.
@@ -238,7 +238,7 @@ ls logs/rsl_rl/anymal_c_flat/
 ### The exported policy
 
 ```bash
-ls logs/rsl_rl/anymal_c_flat/2026-11-20_11-09-35/exported
+ls logs/rsl_rl/anymal_c_flat/2026-12-02_06-39-12/exported
 ```
 
 ```text
@@ -247,11 +247,10 @@ policy.onnx  policy.pt
 
 - Playback saves the policy in two formats. These are files to be loaded outside the training environment (for example, on the computer of a real robot).
 
-### About the screenshots
+### In the video
 
-- The screens and animations of sections 4 · 5 were captured on the lesson PC in October 2026 with the same task · the same commands.
-- The tables, numbers, and training curves are the results of training again on November 20, 2026.
-- On that day, playback was checked as far as loading the policy and creating the `exported` folder, and the training with a window of section 4 was not run again.
+- Everything in this sheet was run again on December 2, 2026 on the lesson PC: the 300-iteration training, the 30-iteration training with a window, and the playback.
+- With the same seed the training numbers came out the same as in the earlier run; only the time differs a little.
 
 ## 6. Things to Try
 
