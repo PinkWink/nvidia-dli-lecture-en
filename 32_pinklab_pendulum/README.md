@@ -134,18 +134,18 @@ uprightness = (1 + cos θ) / 2        1 when upright, 0 when hanging
 ~/IsaacLab/isaaclab.sh -p 32_pinklab_pendulum/train.py --headless --energy_weight 0 --max_iterations 300
 ```
 
-- `--energy_weight 0` is the first version above. It takes 3 minutes 58 seconds on the lesson PC.
+- `--energy_weight 0` is the first version above. It takes 4 minutes 10 seconds on the lesson PC.
 
 ### The last output of training
 
 ```text
-                       Mean reward: 229.82
+                       Mean reward: 233.25
                Mean episode length: 466.00
-              Mean episode upright: 0.5137
-Training time: 238 s
+              Mean episode upright: 0.5193
+Training time: 250 s
 ```
 
-- `Mean episode upright` is the mean of the "uprightness". It does not rise above 0.51.
+- `Mean episode upright` is the mean of the "uprightness". It stays near 0.5 (0.52 at the end).
 
 ### Evaluating from the hanging pose
 
@@ -159,18 +159,18 @@ Training time: 238 s
 ### Evaluation result
 
 ```text
-Ran 256 pendulums from the hanging pose for 8 seconds.
+Ran 256 pendulums from the hanging pose for 8 seconds. (delay 0 ms, friction x1.0, sensor noise off)
   Pendulums that stood up: 0 (0 %)
-  Pendulums standing at the end: 1
-  Farthest arm angle: mean 50°, max 53°
+  Pendulums standing at the end: 9
+  Farthest arm angle: mean 77°, max 77°
 ```
 
-- **Not a single one stood up.** There was only 1 that happened to pass within ±10° at the moment of the end.
+- **Not a single one stood up.** The 9 counted as standing at the end only happened to pass within ±10° at that moment.
 
 ### Why it failed
 
 - To bring up the hanging pendulum, it must be swung first. But while it swings only a little, the "uprightness" hardly rises, and only the penalty for moving the arm accumulates.
-- The policy cannot get out of "staying still is better". The mean of 0.51 seems to be the result of balancing only the environments that started near the top. (This agrees with the evaluation, where none was stood up from the hanging pose. However, the environments that started near the top were not counted separately.)
+- The policy cannot get out of "staying still is better". The mean of about 0.5 seems to be the result of balancing only the environments that started near the top. (This agrees with the evaluation, where none was stood up from the hanging pose. However, the environments that started near the top were not counted separately.)
 - This problem did not exist in Cartpole. Cartpole started near the top from the beginning.
 
 ## 5. Fixing the Reward: Energy
@@ -194,12 +194,12 @@ reward = uprightness - 0.5 × |energy| - (penalties for arm angle · arm speed �
 ```
 
 ```text
-              Mean episode upright: 0.9407
-Training time: 474 s
-Saved: /home/myname/nvidia-dli-lecture/work/pendulum_logs/2026-11-20_10-48-49
+              Mean episode upright: 0.9522
+Training time: 498 s
+Saved: /home/myname/nvidia-dli-lecture/work/pendulum_logs/2026-12-02_04-44-42
 ```
 
-- Without options, the weight of the energy term is 0.5 and there are 600 iterations. 7 minutes 54 seconds on the lesson PC (4,096 pendulums, 0.79 seconds per iteration).
+- Without options, the weight of the energy term is 0.5 and there are 600 iterations. 8 minutes 18 seconds on the lesson PC (4,096 pendulums, 0.83 seconds per iteration).
 
 ### Training curves
 
@@ -216,11 +216,11 @@ Saved: /home/myname/nvidia-dli-lecture/work/pendulum_logs/2026-11-20_10-48-49
 ### Evaluation result: all stood up
 
 ```text
-Ran 256 pendulums from the hanging pose for 8 seconds.
+Ran 256 pendulums from the hanging pose for 8 seconds. (delay 0 ms, friction x1.0, sensor noise off)
   Pendulums that stood up: 256 (100 %)
-  Time to stand up: mean 1.44 s, slowest 2.22 s
+  Time to stand up: mean 1.16 s, slowest 1.18 s
   Pendulums standing at the end: 256
-  Farthest arm angle: mean 73°, max 105°
+  Farthest arm angle: mean 61°, max 63°
 ```
 
 ### Policies from the middle of training
@@ -235,13 +235,13 @@ Ran 256 pendulums from the hanging pose for 8 seconds.
 
 | Policy | Pendulums that stood up (out of 256) | Time to stand up (mean) | Farthest arm angle (max) |
 |---|---|---|---|
-| `model_100.pt` | 49 (19 %) | 4.82 s | 73° |
-| `model_200.pt` | 153 (60 %) | 2.69 s | 74° |
-| `model_300.pt` | 256 (100 %) | 2.47 s | 73° |
-| `model_599.pt` | 256 (100 %) | 1.44 s | 105° |
+| `model_100.pt` | 0 (0 %) | - | 75° |
+| `model_200.pt` | 256 (100 %) | 2.35 s | 83° |
+| `model_300.pt` | 256 (100 %) | 1.87 s | 76° |
+| `model_599.pt` | 256 (100 %) | 1.16 s | 63° |
 
-- At 300 iterations all of them stand up. Going on to 600 makes them stand up 1 second faster.
-- In return the arm swings wider (73° → 105°). The limit is 125°. This is why a policy must not be chosen only by "stands up fast".
+- At 200 iterations all of them already stand up. Going on to 600 halves the time to stand up (2.35 s → 1.16 s).
+- The arm swing differs from policy to policy (63° to 83° here; the limit is 125°). In another training run on the lesson PC the fastest policy swung the arm as far as 105°. So do not choose a policy only by "stands up fast": look at the arm angle too.
 
 ## 6. Playback
 
@@ -266,9 +266,9 @@ Ran 256 pendulums from the hanging pose for 8 seconds.
 
 ### Reading the graph
 
-- **0 to 2 seconds**: The arm swings widely left and right. The action goes back and forth between +1 and -1. The pendulum swings more and more from ±180° (hanging) and then goes over the top.
-- **After 2.3 seconds**: The pendulum stays at 0°. The action is a small value within ±0.1.
-- While it stands, **the arm does not return to the center (0°)** and wobbles by ±10° around 33°. This seems to be because the penalty that pulls the arm to the center (0.02) is weak. This was not checked by changing the value.
+- **0 to 1.2 seconds**: The arm swings widely left and right. The action goes back and forth between +1 and -1. The pendulum swings more and more from ±180° (hanging) and then goes over the top.
+- **After 1.2 seconds**: The pendulum stays at 0°. The action is a small value within ±0.06.
+- While it stands, the arm stays near the center (0°) and wobbles within about ±8°.
 
 ## 7. Reading the Code
 
@@ -350,17 +350,19 @@ def _get_dones(self) -> tuple[torch.Tensor, torch.Tensor]:
 
 - No episode ends in failure. In a task where penalties accumulate, allowing "ending early" can make the policy learn to end early on purpose.
 
+> **In the video**: all the outputs and tables in this sheet are from the run recorded on December 2, 2026 on the lesson PC. Training is not exactly repeatable, so your numbers will differ a little.
+
 ## 8. Summary
 
 ### What was done in this lesson
 
 - The task was written by hand: 1 action, 6 observations, reward, termination, reset.
-- With the "uprightness" alone, the hanging pendulum could not be brought up (0 %). After adding the **energy term**, all 256 stood up in 1.44 seconds on average.
+- With the "uprightness" alone, the hanging pendulum could not be brought up (0 %). After adding the **energy term**, all 256 stood up in 1.16 seconds on average.
 
 ### What to remember
 
 - A large part of what people do in reinforcement learning is **reward design**. You place steps of score on the way to where you want to go.
-- Save several policies, evaluate them, and choose. The fast policy swung the arm wider.
+- Save several policies, evaluate them, and choose. Look not only at how fast it stands up but also at how far the arm swings.
 
 ### Next lesson
 
