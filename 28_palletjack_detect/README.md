@@ -18,13 +18,13 @@ python3 -m venv ~/yolo_venv
 ```
 
 ```text
-2.15.0+cu132 True 8.4.192
+2.15.0+cu132 True 8.4.224
 ```
 
 - `python3-venv` is the Ubuntu package that lets Python make virtual environments. It is needed only once (skipped if already installed).
 - A **virtual environment** is a folder that holds Python packages separately. YOLO (ultralytics) installs its own version of PyTorch, so it is kept apart from the Python of Isaac Sim.
 - The `True` in the middle means the GPU can be used.
-- The download is several GB. On the lesson PC it was installed in October 2026 (the folder was 5.9 GB then), and the output above shows the versions of that environment. Installing now gives newer versions.
+- The download is several GB (the folder is 6.0 GB on the lesson PC). The output above shows the versions installed for this lesson. Installing later gives newer versions.
 
 ### Differences from the NVIDIA example
 
@@ -48,12 +48,12 @@ git pull
 ```
 
 ```text
-Images: 600 (train 540, val 60), pallet jack boxes: 1697, images without a pallet jack: 61
+Images: 600 (train 540, val 60), pallet jack boxes: 1659, images without a pallet jack: 69
 Saved: /home/myname/nvidia-dli-lecture/work/palletjack_yolo/data.yaml
 ```
 
 - 10 %, 60 images, are set aside for **validation**. They are not used for training, only for scoring.
-- Lesson 27 counted 1,701 boxes. Four boxes narrower or shorter than 8 pixels are dropped, which leaves 1,697.
+- Lesson 27 counted 1,663 boxes (1,373 + 290). Four boxes narrower or shorter than 8 pixels are dropped, which leaves 1,659. An image whose only boxes were dropped counts as an image without a pallet jack.
 
 ### Only the 100 images without distractors (for comparison)
 
@@ -75,7 +75,7 @@ Saved: /home/myname/nvidia-dli-lecture/work/palletjack_yolo_plain/data.yaml
 | Object name | Text | Number (0 = palletjack) |
 
 ```text
-0 0.885938 0.852941 0.105208 0.290441
+0 0.430729 0.207721 0.136458 0.209559
 ```
 
 - Lines with other names such as `pillar` and `wall` are dropped.
@@ -108,8 +108,8 @@ cd ~/nvidia-dli-lecture/work
 ```text
 YOLO11n summary (fused): 101 layers, 2,597,051 parameters, 0 gradients, 6.4 GFLOPs
                  Class     Images  Instances      Box(P          R      mAP50  mAP50-95)
-                   all         60        173       0.88      0.844      0.927      0.786
-Speed: 0.3ms preprocess, 2.7ms inference, 0.0ms loss, 0.4ms postprocess per image
+                   all         60        150      0.901      0.833      0.922      0.794
+Speed: 0.1ms preprocess, 2.6ms inference, 0.0ms loss, 0.2ms postprocess per image
 Results saved to /home/myname/nvidia-dli-lecture/work/palletjack_runs/all
 ```
 
@@ -124,7 +124,7 @@ Results saved to /home/myname/nvidia-dli-lecture/work/palletjack_runs/all
 ~/yolo_venv/bin/yolo detect train model=yolo11n.pt data=$PWD/palletjack_yolo_plain/data.yaml epochs=40 imgsz=640 batch=16 project=$PWD/palletjack_runs name=plain
 ```
 
-- Lesson PC: 30 seconds. The resulting model is `palletjack_runs/plain/weights/best.pt`.
+- Lesson PC: 28 seconds. The resulting model is `palletjack_runs/plain/weights/best.pt`.
 
 ### Training curves (600-image model)
 
@@ -140,26 +140,26 @@ Results saved to /home/myname/nvidia-dli-lecture/work/palletjack_runs/all
 ```
 
 ```text
-                   all         60        173      0.714      0.514      0.602      0.431
+                   all         60        150      0.736      0.473       0.62      0.444
 ```
 
 ```text
-                   all         60        173      0.881      0.844      0.927      0.787
+                   all         60        150      0.908      0.833      0.923      0.796
 ```
 
-- Both models are scored on the **60 validation images of the 600-image set** (173 pallet jacks). Scenes with distractors are mixed in.
+- Both models are scored on the **60 validation images of the 600-image set** (150 pallet jacks). Scenes with distractors are mixed in.
 
 ### Reading the scores
 
 | Training data | P (precision) | R (recall) | mAP50 | mAP50-95 |
 |---|---|---|---|---|
-| 100 images without distractors | 0.714 | 0.514 | 0.602 | 0.431 |
-| All 600 images | 0.881 | 0.844 | 0.927 | 0.787 |
+| 100 images without distractors | 0.736 | 0.473 | 0.620 | 0.444 |
+| All 600 images | 0.908 | 0.833 | 0.923 | 0.796 |
 
 - **P (precision)**: of the answers "pallet jack", the fraction that are real pallet jacks.
 - **R (recall)**: of the real pallet jacks, the fraction that were found.
 - **mAP50**: the overall score when a box counts as correct if it overlaps the ground truth by half or more. **mAP50-95** requires a more exact overlap to count as correct.
-- The 100-image model finds only half of the pallet jacks (R 0.514). The two models differ in both the number of images (100 / 600) and the presence of distractors. So this experiment alone cannot tell whether the difference comes from the distractors or from the number of images.
+- The 100-image model finds fewer than half of the pallet jacks (R 0.473). The two models differ in both the number of images (100 / 600) and the presence of distractors. So this experiment alone cannot tell whether the difference comes from the distractors or from the number of images.
 
 ### Predictions drawn on validation images (600-image model)
 
@@ -194,21 +194,21 @@ ls sdg_workflow/images/loco_palletjacks | wc -l
 
 | Training data | Photos with at least one box, out of 42 | Number of boxes |
 |---|---|---|
-| 100 images without distractors | 23 | 38 |
-| All 600 images | 37 | 74 |
+| 100 images without distractors | 29 | 51 |
+| All 600 images | 33 | 53 |
 
 - These photos have no ground-truth boxes. So no score can be computed, and they are checked by eye. **More boxes does not mean better.** Wrong boxes are counted too.
 
 ### Good detections
 
 - The top row is the 100-image model, the bottom row is the 600-image model.
-- The 600-image model finds the pallet jacks in the three photos with 0.92 · 0.93 · 0.94. A model trained only on synthetic images also works on real photos.
-- The 100-image model misses in the first photo, and in the second photo calls the logo of a forklift a pallet jack. In the third photo it finds the pallet jack (0.63) but also calls a stack of pallets a pallet jack (0.50).
-- The 600-image model also has one wrong box (0.56) at the left edge of the first photo.
+- The 600-image model finds the pallet jacks in the three photos with 0.78 · 0.86 · 0.89. A model trained only on synthetic images also works on real photos.
+- The 100-image model calls a stack of cardboard a pallet jack in the first photo (0.56), finds nothing in the second photo, and in the third photo puts a box on a forklift at the edge of the image (0.52).
+- On these 42 photos the two models put boxes on a similar number of photos (29 and 33). The difference is in where the boxes are.
 
 ### Wrong detections (600-image model)
 
-- It calls a pile of boxes on a rack (0.64), an office chair (0.78), and a person's legs (0.84) a pallet jack.
+- It draws one large box (0.70) over a rack and the three pallet jacks parked in front of it, calls an office corner with a chair a pallet jack (0.85), and calls a person's legs a pallet jack (0.71).
 - The synthetic scenes had no racks full of loads, no chairs, and no people. The model answered an object it had never seen with the most similar thing. This kind of difference between simulation and reality is called the **domain gap**.
 
 ### How to make it better
@@ -221,7 +221,7 @@ ls sdg_workflow/images/loco_palletjacks | wc -l
 ## 6. Summary
 
 - **Fine-tuning**: A pretrained YOLO was trained again on 540 synthetic images for 1 minute 27 seconds.
-- **Synthetic validation score**: mAP50 0.927 for the 600-image model, 0.602 for the 100-image model without distractors.
+- **Synthetic validation score**: mAP50 0.923 for the 600-image model, 0.620 for the 100-image model without distractors.
 - **Real photos**: A model trained without a single real photo finds real pallet jacks. At the same time it also mistakes racks · chairs · people for pallet jacks.
 - Even when the score on synthetic data is high, check separately with real photos.
 
