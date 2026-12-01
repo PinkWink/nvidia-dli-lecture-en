@@ -67,8 +67,6 @@ Project 'Cartpole' generated successfully in /home/myname/Cartpole path.
 
 - The task name is set automatically to `Template-Cartpole-v0`.
 
-> **What was done differently on the lesson PC**: On the lesson PC, Isaac Lab is in another folder and `~/IsaacLab` is a shortcut to that folder. So the default of Project path was different, and `/home/myname` was typed by hand. If you downloaded to `~/IsaacLab` as in the commands above, just press `Enter` on the default.
-
 ### The created folder
 
 ```bash
@@ -147,8 +145,8 @@ cd ~/Cartpole
 ### End of training
 
 ```text
-100%|██████████| 4800/4800 [02:12<00:00, 36.36it/s]
-Training time: 132.97 seconds
+100%|██████████| 4800/4800 [02:15<00:00, 35.53it/s]
+Training time: 135.92 seconds
 ```
 
 - When training ends, the window closes by itself.
@@ -168,7 +166,7 @@ ls logs/skrl/cartpole_direct/*/checkpoints
 ```
 
 ```text
-2026-11-20_10-29-01_ppo_torch
+2026-12-02_04-06-30_ppo_torch
 agent_1440.pt  agent_1920.pt  agent_2400.pt  agent_2880.pt  agent_3360.pt  agent_3840.pt
 agent_4320.pt  agent_4800.pt  agent_480.pt   agent_960.pt   best_agent.pt
 ```
@@ -192,26 +190,26 @@ agent_4320.pt  agent_4800.pt  agent_480.pt   agent_960.pt   best_agent.pt
 ```
 
 ```text
-100%|██████████| 4800/4800 [00:34<00:00, 137.22it/s]
-Training time: 35.85 seconds
+100%|██████████| 4800/4800 [00:35<00:00, 133.71it/s]
+Training time: 36.69 seconds
 ```
 
 | Mode | Training time | Per second |
 |---|---|---|
-| With a window | 133 s | 36 steps |
-| `--headless` | 36 s | 137 steps |
+| With a window | 136 s | 36 steps |
+| `--headless` | 37 s | 134 steps |
 
 - It is 3.7 times faster because the screen is not drawn. Measured on the lesson PC (RTX 5060 Ti 16 GB).
 - The training curves of the two runs were exactly the same. This is because the random seed is fixed at 42.
 - If the PC struggles, reduce the number of robots, as in `--num_envs 1024`. With fewer robots, less experience is collected in the same 4,800 steps.
 
-> **Screenshots**: The screenshots and animations of section 3 were captured on the lesson PC in October 2026 with the same task · the same command. The text output and the times were measured again on November 20, 2026 after creating `~/Cartpole` anew.
+> **In the video**: all of this lesson was run again on December 2, 2026, in a fresh container on the lesson PC, and the outputs and times above are from that run.
 
 ## 6. Summary
 
 - Create your own project outside Isaac Lab with `isaaclab.sh --new`, and register it with `pip install -e`.
 - Train with `train.py --task=<task name>`. Adding `--headless` runs it fast without a window.
-- 4,096 robots at once for 4,800 steps. Without a window, 36 seconds is enough to balance the pole.
+- 4,096 robots at once for 4,800 steps. Without a window, 37 seconds is enough to balance the pole.
 - The results are left as policy files in `logs/skrl/.../checkpoints`.
 
 ### Next lesson
