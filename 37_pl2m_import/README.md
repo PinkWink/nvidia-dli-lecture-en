@@ -54,17 +54,18 @@ bash 37_pl2m_import/prepare_pl2m.sh
 ### Output
 
 ```text
-[1/3] Cloning the repository: /home/pw/pinklab_robotworld2026
-Cloning into '/home/pw/pinklab_robotworld2026'...
+[1/3] Cloning the repository: /home/student/pinklab_robotworld2026
+Cloning into '/home/student/pinklab_robotworld2026'...
 [2/3] Building the description packages: vicpinky_description openarm_description mobile_openarm_description
 ...
-Summary: 3 packages finished [1.35s]
+Summary: 3 packages finished [1.31s]
 [3/3] xacro → URDF
   47 links, 46 joints
 
-Ready: /home/pw/nvidia-dli-lecture/work/pl2m/pl2m.urdf
+Ready: /home/student/nvidia-dli-lecture/work/pl2m/pl2m.urdf
 ```
 
+- `/home/student` is the home folder of the lesson PC. Your own home folder appears there.
 - The cloned repository is in `~/pinklab_robotworld2026`. On the lesson PC it took 564 MB after the build (most of it is mesh files).
 
 ### By Hand ①: Clone the Repository
