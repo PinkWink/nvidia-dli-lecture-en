@@ -24,6 +24,7 @@ python3 -m venv ~/yolo_venv
 - `python3-venv` is the Ubuntu package that lets Python make virtual environments. It is needed only once (skipped if already installed).
 - A **virtual environment** is a folder that holds Python packages separately. YOLO (ultralytics) installs its own version of PyTorch, so it is kept apart from the Python of Isaac Sim.
 - The `True` in the middle means the GPU can be used.
+- If ROS 2 is installed, `pip` may end with red `ERROR: pip's dependency resolver ...` lines that name ROS packages. They are about packages outside the virtual environment and can be ignored.
 - The download is several GB (the folder is 6.0 GB on the lesson PC). The output above shows the versions installed for this lesson. Installing later gives newer versions.
 
 ### Differences from the NVIDIA example
