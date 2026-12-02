@@ -269,7 +269,7 @@ for cup, (x, y) in zip(found, spots):
 
 ### Limits
 
-- The buttons were not clicked with the mouse. Both the test and the screen captures were done by calling the functions the buttons call directly.
+- In the video the buttons were clicked with the mouse (Shuffle twice, the three colors, Person on / off twice, Home) and Ctrl+Z was pressed three times; all of them worked. The label in the window is not refreshed by Ctrl+Z, so after undoing it still shows the text of the last button. The test and the screen captures in this sheet were made by calling the functions the buttons call directly.
 - Adding a Korean font to show Korean in the window was not done.
 - A setting that reloads the code automatically when the file is saved was not looked for.
 - Building a whole app with the Kit App Template was not covered.
