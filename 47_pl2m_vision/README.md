@@ -136,7 +136,7 @@ encoding: 32FC1
 
 ```text
 Making 400 images in the booth → /home/myname/nvidia-dli-lecture/work/cup_yolo
-Saved: 400 images (train 360, val 40), 51 s
+Saved: 400 images (train 360, val 40), 53 s
 Boxes: cup_pink 279,  cup_blue 278,  cup_yellow 288,  images with no cup 12
 ```
 
@@ -186,14 +186,14 @@ for box in found["data"]:
 ```text
 40 epochs completed in 0.015 hours.
                  Class     Images  Instances      Box(P          R      mAP50  mAP50-95)
-                   all         40         85      0.981      0.988      0.985      0.922
-              cup_pink         29         29      0.989          1      0.995      0.928
-              cup_blue         27         27      0.959      0.963      0.965      0.886
-            cup_yellow         29         29      0.995          1      0.995      0.952
+                   all         40         85      0.974      0.988      0.986      0.911
+              cup_pink         29         29      0.966          1      0.998      0.923
+              cup_blue         27         27      0.962      0.963       0.96      0.879
+            cup_yellow         29         29      0.996          1          1       0.93
 ```
 
 - The virtual environment made in Lesson 28 is used as it is. It took 54 seconds on the lesson PC (RTX 5060 Ti).
-- mAP50 is 0.985 on the 40 validation images. The model is saved in `work/cup_train/cups/weights/best.pt`.
+- mAP50 is 0.986 on the 40 validation images. The numbers change a little each time the model is trained. The model is saved in `work/cup_train/cups/weights/best.pt`.
 - This score was measured on images made the same way. Whether it works on the robot's camera is checked in section 5.
 
 ## 5. Finding the Cups
@@ -218,15 +218,17 @@ ros2 launch 45_pl2m_dock/dock.launch.py
 source /opt/ros/jazzy/setup.bash
 source ~/pinklab_robotworld2026/install/setup.bash
 cd ~/nvidia-dli-lecture
+~/yolo_venv/bin/pip install pyyaml lark
 ~/yolo_venv/bin/python 47_pl2m_vision/cup_detector.py --print
 ```
 
 ```text
-[     3.8s] 10 images, 19 ms per image:  cup_blue 0.91 forward 0.512 · left +0.001 · height 0.796 m,  cup_pink 0.89 forward 0.512 · left +0.151 · height 0.796 m,  cup_yellow 0.90 forward 0.512 · left -0.150 · height 0.796 m
+[    56.3s] 10 images, 18 ms per image:  cup_blue 0.93 forward 0.512 · left +0.001 · height 0.797 m,  cup_pink 0.93 forward 0.512 · left +0.151 · height 0.796 m,  cup_yellow 0.93 forward 0.512 · left -0.150 · height 0.796 m
 ```
 
 - Run it with the Python of the virtual environment that has YOLO. If ROS 2 is sourced with `source` in that terminal, it can be used together.
-- The three cups were found with scores of 0.89 ~ 0.91. It takes 19 ms per image.
+- The `pip install` line is needed only once. The Python part of ROS 2 (`rclpy`) uses `yaml` and `lark`, and the virtual environment of Lesson 28 does not have them. Without them the node stops with `ModuleNotFoundError: No module named 'yaml'`.
+- The three cups were found with scores of 0.93 ~ 0.94. It takes 18 ms per image.
 - The positions are relative to the robot. It says the blue cup is 0.51 m straight ahead, the pink cup 15 cm to the left, and the yellow cup 15 cm to the right.
 
 ### The cups found
@@ -304,12 +306,12 @@ python3 47_pl2m_vision/check_cups.py
 ```text
 20 images.  error = position from the camera - ground truth [mm] (robot frame: forward · left · height)
 cup              found    score  true fwd     left    err fwd    left  height    horiz.
-cup_blue            20     0.91     0.515   +0.000       -3.2    +0.6    +1.3       3.3
-cup_pink            20     0.89     0.515   +0.150       -2.6    +0.5    +1.0       2.6
-cup_yellow          20     0.90     0.515   -0.150       -2.6    +0.2    +1.4       2.6
+cup_blue            20     0.93     0.515   +0.000       -3.3    +0.5    +2.1       3.4
+cup_pink            20     0.93     0.515   +0.150       -2.8    +0.9    +0.5       3.0
+cup_yellow          20     0.93     0.515   -0.150       -2.7    -0.5    +0.9       2.8
 ```
 
-- 20 images were collected at the docked position and averaged. All three are within 3.3 mm of the ground truth.
+- 20 images were collected at the docked position and averaged. All three are within 3.4 mm of the ground truth.
 - The ground truth is read from `/cups/truth` and `/ground_truth`, which the simulator publishes. The cup detector node does not use these two.
 
 ### With the cups placed anywhere
@@ -323,9 +325,9 @@ Cups: cup_pink (7.514, -1.586),  cup_blue (7.715, -1.739),  cup_yellow (7.397, -
 ```
 
 ```text
-cup_blue            20     0.91     0.496   -0.065       -3.3    -0.1    +0.5       3.3
-cup_pink            20     0.88     0.649   +0.136       -1.7    +1.5    +0.6       2.2
-cup_yellow          20     0.91     0.743   +0.253       -1.3    +2.1    +1.4       2.5
+cup_blue            20     0.93     0.496   -0.065       -3.3    +0.3    +1.0       3.3
+cup_pink            20     0.92     0.649   +0.136       -1.4    +0.6    -0.1       1.5
+cup_yellow          20     0.93     0.743   +0.253       -0.7    +1.3    +0.3       1.5
 ```
 
 - This is the result after starting terminal 1 again with `--shuffle 3`. The number is the random seed, and the same number puts the cups in the same positions.
@@ -340,6 +342,7 @@ cup_yellow          20     0.91     0.743   +0.253       -1.3    +2.1    +1.4   
 | 10 cm sideways · 8° turned from the goal | One random case | 1.09 ~ 1.40 m | 0.7 ~ 2.1 mm |
 
 - All 36 cups were found. The mean is 1.9 mm and the largest is 3.3 mm.
+- This table was measured with the model of an earlier training run. The outputs above are from the model trained for the video, and there the largest was 3.4 mm.
 - The error did not grow even at the goal, more than 1 m away. This is because the simulator's depth image has no noise.
 
 ### Without going in by the radius
@@ -356,11 +359,11 @@ cup_yellow          20     0.91     0.743   +0.253       -1.3    +2.1    +1.4   
 
 | Cup | Score | Horizontal distance | Height |
 |---|---|---|---|
-| Blue cup (front) | 0.90 | 3.3 mm | +1.3 mm |
-| Pink cup (6 cm behind) | 0.59 | 13.4 mm | +34.0 mm |
+| Blue cup (front) | 0.93 | 3.4 mm | +2.1 mm |
+| Pink cup (6 cm behind) | 0.54 | 16.1 mm | +34.2 mm |
 
 - Only the upper part of the cup behind is visible. The box covers only that part, so the center of the box comes out 3.4 cm higher than the center of the cup.
-- The score also drops to 0.59. A cup with a low score may be hidden, so the cup in front should be removed first, or the cup should be viewed from another side.
+- The score also drops to 0.54, close to the limit of 0.5. In this run it was found in only 12 of the 20 images. A cup with a low score may be hidden, so the cup in front should be removed first, or the cup should be viewed from another side.
 
 ## 8. Things to Try
 
