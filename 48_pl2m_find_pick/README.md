@@ -36,7 +36,7 @@
 | Third | After docking at the consultation table | Whether the place position is empty |
 
 - LOOK is a mode in which neither the base nor the arms move. It collects five images taken after stopping and uses the average.
-- The three together take 2.6 s. The whole mission takes 180 s.
+- The three together take 2.1 s. The whole mission takes 167 s.
 
 ### What we build
 
@@ -102,44 +102,44 @@ python3 48_pl2m_find_pick/find_pick.py --cup cup_yellow
 ```
 
 ```text
-[    13.1s] ARM    → NAV2   (Nav2 driving)  drink station front (7.65, -2.82, 90°) is the goal
-            Nav2: arrived (12.1 s). Arrival error 13.7 cm · -9.2° (scored with ground truth)
-[    25.5s] NAV2   → LOOK   (find cups)  Standing, looking at the markers and cup_yellow
-            cup_yellow: score 0.91, robot frame ahead 1.133 · left +0.033 m.  Where I stand: 1.065 m to the face · axis -0.142 m to the left · skewed +9.8°
-            → The cup is -1.8 cm to the left of the axis, 5.7 cm in from the table front
+[   115.7s] ARM    → NAV2   (Nav2 driving)  drink station front (7.65, -2.82, 90°) is the goal
+            Nav2: arrived (11.6 s). Arrival error 14.6 cm · -7.2° (scored with ground truth)
+[   127.4s] NAV2   → LOOK   (find cups)  Standing, looking at the markers and cup_yellow
+            cup_yellow: score 0.89, robot frame ahead 1.128 · left -0.019 m.  Where I stand: 1.059 m to the face · axis -0.136 m to the left · skewed +6.9°
+            → The cup is -1.8 cm to the left of the axis, 5.9 cm in from the table front
             → Picking with the right arm. Docking off to the side, where the axis is -6 cm to the left
-[    26.7s] LOOK   → SETTLE (stop check)  Check that Nav2 has finished and the base has stopped
-[    27.8s] SEARCH → ALIGN  (sideways move)  Off the standing position (axis -6 cm to the left) by 8.0 cm (limit 2 cm): sideways move
-[    54.2s] BLIND  → DOCKED (docked)  Face taken as 0.43 m away, axis to the left by -0.061 m, angle to be parallel to the axis -1.2°
-[    54.4s] DOCKED → LOOK   (find cups)  Looking again from the docked position
-            cup_yellow: score 0.89, robot frame ahead 0.493 · left -0.091 · height 0.796 m.  Reported 2 other cup(s) as objects to avoid
-[    55.0s] LOOK   → ARM    (arm work)  Base is standing still. Picking cup_yellow
+[   128.7s] LOOK   → SETTLE (stop check)  Check that Nav2 has finished and the base has stopped
+[   129.8s] SEARCH → ALIGN  (sideways move)  Off the standing position (axis -6 cm to the left) by 9.1 cm (limit 2 cm): sideways move
+[   156.1s] BLIND  → DOCKED (docked)  Face taken as 0.43 m away, axis to the left by -0.061 m, angle to be parallel to the axis -1.0°
+[   156.4s] DOCKED → LOOK   (find cups)  Looking again from the docked position
+            cup_yellow: score 0.94, robot frame ahead 0.494 · left -0.088 · height 0.795 m.  Reported 2 other cup(s) as objects to avoid
+[   156.8s] LOOK   → ARM    (arm work)  Base is standing still. Picking cup_yellow
             Pre-pick check: carry pose ↔ cup ↔ pre-grasp position connect in straight lines. Going to the arm configuration at that end
             Gripped: fingers stopped at 27.4 mm. Told the robot about 0.2 kg
 ```
 
 - Only the name of the cup is given. No position is given.
-- The first LOOK saw the yellow cup 1.8 cm to the right of the axis. So close to the middle, neither arm reaches it. So the robot decided to stand 6 cm off to the left and pick with the right arm. In the LOOK after docking the cup appeared 9.1 cm to the right of the robot, and it was picked at that position.
+- The first LOOK saw the yellow cup 1.8 cm to the right of the axis. So close to the middle, neither arm reaches it. So the robot decided to stand 6 cm off to the left and pick with the right arm. In the LOOK after docking the cup appeared 8.8 cm to the right of the robot, and it was picked at that position.
 
 ### Placing and coming back
 
 ```text
-[   149.5s] BLIND  → DOCKED (docked)  Face taken as 0.43 m away, axis to the left by -0.004 m, angle to be parallel to the axis +0.4°
-[   149.6s] DOCKED → LOOK   (find cups)  Checking that the place position is empty
+[   237.9s] BLIND  → DOCKED (docked)  Face taken as 0.43 m away, axis to the left by +0.000 m, angle to be parallel to the axis +0.8°
+[   238.1s] DOCKED → LOOK   (find cups)  Checking that the place position is empty
             The place position is empty
-[   150.3s] LOOK   → ARM    (arm work)  Base is standing still. Placing cup_yellow straight in front of the right arm
-            Place position: robot frame ahead 0.516 · left -0.150 · height of the cup center 0.765 m
+[   238.5s] LOOK   → ARM    (arm work)  Base is standing still. Placing cup_yellow straight in front of the right arm
+            Place position: robot frame ahead 0.517 · left -0.143 · height of the cup center 0.765 m
             Placed: opened the gripper and set the weight told to the robot back to 0 kg
-[   171.9s] ARM    → UNDOCK (backing away)  Back 0.75 m by odometry
-[   182.7s] UNDOCK → NAV2   (Nav2 driving)  start position (5.30, -3.20, 0°) is the goal
-[   192.4s] NAV2   → IDLE   (waiting)  Mission done
+[   260.3s] ARM    → UNDOCK (backing away)  Back 0.75 m by odometry
+[   271.1s] UNDOCK → NAV2   (Nav2 driving)  start position (5.30, -3.20, 0°) is the goal
+[   281.9s] NAV2   → IDLE   (waiting)  Mission done
 ```
 
 ```text
-Cups at the end: cup_pink (7.513, -1.745) height 0.795 m · tilt 0°,  cup_blue (7.867, -1.710) height 0.795 m · tilt 0°,  cup_yellow (6.076, -2.050) height 0.765 m · tilt 0°
+Cups at the end: cup_pink (7.513, -1.745) height 0.795 m · tilt 0°,  cup_blue (7.867, -1.710) height 0.795 m · tilt 0°,  cup_yellow (6.077, -2.050) height 0.765 m · tilt 0°
 ```
 
-- The upper block is the later part of the mission; the lower one is the ground truth of the cups that the simulator prints when it ends. The yellow cup stands 6 mm from the right-arm position (6.07, -2.05) of consultation table 1.
+- The upper block is the later part of the mission; the lower one is the ground truth of the cups that the simulator prints when it ends. The yellow cup stands 7 mm from the right-arm position (6.07, -2.05) of consultation table 1.
 
 ## 3. The Reach of the Arms
 
@@ -147,19 +147,22 @@ Cups at the end: cup_pink (7.513, -1.745) height 0.795 m · tilt 0°,  cup_blue 
 
 ```bash
 ~/isaacsim/python.sh 47_pl2m_vision/pl2m_vision.py --start drinks --docked     # relaunch terminal 1 like this
+python3 41_pl2m_ros2/trajectory_server.py &                                    # relaunch the trajectory server and MoveIt too
+ros2 launch 42_pl2m_moveit/moveit.launch.py rviz:=false
 python3 48_pl2m_find_pick/reach_map.py                                         # terminal 7
 ```
 
 ```text
 Across: left +0.30 m → -0.30 m (3 cm steps)
 ahead 0.46 m   left arm OOOOOO...............   right arm ...............OOOO..
-ahead 0.49 m   left arm OOOOOOOOOO...........   right arm ...........OOOOOOOO..
+ahead 0.49 m   left arm OOOOOOOOOOO..........   right arm ...........OOOOOOOO..
 ahead 0.52 m   left arm OOOOOOOOOO...........   right arm ...........OOOOOOOO..
 ahead 0.55 m   left arm .OOOOOOOO............   right arm ............OOOOOOO..
 ahead 0.58 m   left arm .....................   right arm .....................
 ```
 
 - It assumes the cup is at some position relative to the robot and asks MoveIt the "pre-pick check" of Lesson 46. The arms do not move.
+- Stop everything of section 2 first, and start the trajectory server and MoveIt again after the simulator. When only the simulator was restarted, the simulation time went back to zero under a running MoveIt, and the map came out almost empty (the right arm reached nothing).
 - A position gets `O` if the carry pose, the cup and the pre-grasp position connect in straight lines.
 - To place cups anywhere, you first need to know how far the arms can pick.
 
@@ -213,7 +216,7 @@ left, depth = left - side, ahead - along
 
 | Mission | Left of the axis: seen | Ground truth | In from the front: seen | Ground truth |
 |---|---|---|---|---|
-| The mission of section 2 (shuffle 4 · yellow) | -1.8 cm | -1.9 cm | 5.7 cm | 6.9 cm |
+| The mission of section 2 (shuffle 4 · yellow) | -1.8 cm | -1.9 cm | 5.9 cm | 6.9 cm |
 | Shuffle 2 · blue | +23.4 cm | +23.1 cm | 4.9 cm | 5.9 cm |
 | Shuffle 3 · yellow | +25.5 cm | +25.3 cm | 9.6 cm | 10.4 cm |
 | Shuffle 4 · pink | +13.8 cm | +13.7 cm | 5.3 cm | 6.0 cm |
@@ -295,7 +298,7 @@ python3 48_pl2m_find_pick/find_pick.py --cup cup_blue
 
 | Mission | Position seen by the camera (ahead, left) | Ground truth | Difference |
 |---|---|---|---|
-| The mission of section 2 (shuffle 4 · yellow) | (0.493, -0.091) | (0.496, -0.090) | 3.2 mm |
+| The mission of section 2 (shuffle 4 · yellow) | (0.494, -0.088) | (0.497, -0.088) | 2.9 mm |
 | Shuffle 2 · blue | (0.482, +0.238) | (0.485, +0.237) | 2.7 mm |
 | Shuffle 3 · yellow | (0.535, +0.228) | (0.537, +0.227) | 2.3 mm |
 | Shuffle 4 · pink | (0.483, +0.158) | (0.486, +0.157) | 3.3 mm |
@@ -452,7 +455,7 @@ x, y, z = HEAD_CAMERA[0] + reach * ux, HEAD_CAMERA[1] + reach * uy, top + CUP_HE
 | Shuffle 2 | Blue | Left arm · 0 | Placed | 9 mm |
 | Shuffle 3 | Yellow | Left arm · 2 cm to the left | Placed | 3 mm |
 | Shuffle 4 | Pink | Left arm · 0 | Placed | 7 mm |
-| Shuffle 4 | Yellow | Right arm · 6 cm to the left | Placed | 6 mm |
+| Shuffle 4 | Yellow | Right arm · 6 cm to the left | Placed | 7 mm |
 | Shuffle 5 | Blue | Right arm · 0 | Placed | 4 mm |
 | Shuffle 6 | Yellow | Left arm · 2 cm to the left | Placed | 8 mm |
 | On the axis | Blue | Right arm · 8 cm to the left | Placed | 8 mm |
