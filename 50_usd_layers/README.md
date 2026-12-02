@@ -66,14 +66,14 @@ git pull
 ```text
 Created in: /home/user/nvidia-dli-lecture/work/booth_layers
   cup.usda                  1038 bytes
-  layout.usda               1277 bytes
-  rearrange.usda             863 bytes
+  layout.usda               1319 bytes
+  rearrange.usda             935 bytes
   scene.usda                 156 bytes
-  (loaded booth)           62225 bytes  ../booth/booth.usd
-  (loaded robot)       112418461 bytes  ../pl2m/pl2m_scene.usd
+  (loaded booth)           62212 bytes  ../booth/booth.usd
+  (loaded robot)       112418456 bytes  ../pl2m/pl2m_scene.usd
 ```
 
-- The four new files add up to 3.3 KB. They are text USD (`.usda`), so you can open and read them in an editor.
+- The four new files add up to 3.4 KB. They are text USD (`.usda`), so you can open and read them in an editor.
 - Add `--show cup.usda` to print the contents of that file.
 
 ## 3. The Cup: Reference and Variant
@@ -223,7 +223,7 @@ over "World"
 ```
 
 ```text
-Opened: scene.usda  (0.18 s)
+Opened: scene.usda  (0.19 s)
 Layers (strongest first): scene.usda > rearrange.usda > layout.usda
 Prims: 770
   cup_pink    color pink    position (7.74, -1.72, 0.795)   position written in: rearrange.usda > layout.usda
@@ -292,7 +292,7 @@ def Xform "pl2m" (
 ```
 
 ```text
-Opened: scene.usda  (0.08 s)
+Opened: scene.usda  (0.09 s)
 Prims: 19 (payloads not loaded)
   cup_pink    color pink    position (7.74, -1.72, 0.795)   position written in: rearrange.usda > layout.usda
 ```
@@ -300,7 +300,7 @@ Prims: 19 (payloads not loaded)
 | | Payloads loaded | Not loaded |
 |---|---|---|
 | Prims | 770 | 19 |
-| Time to open | 0.18 s | 0.08 s |
+| Time to open | 0.19 s | 0.09 s |
 
 - For something attached as a payload, you can choose whether to load it when opening. The cups, attached as references, are always loaded.
 - Even without loading, the position and color of the cups can be read and edited. When you only adjust the layout, there is no need to wait for the booth and the robot.
