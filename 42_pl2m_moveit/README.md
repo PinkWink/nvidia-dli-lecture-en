@@ -55,6 +55,14 @@
 
 ## 2. Preparation
 
+### Terminal: install MoveIt
+
+```bash
+sudo apt install -y ros-jazzy-moveit
+```
+
+- 42 packages were installed on the lesson PC (MoveIt 2.12.4). If it is already installed, skip this.
+
 ### Terminal: build the MoveIt configuration
 
 ```bash
@@ -69,7 +77,7 @@ bash 42_pl2m_moveit/prepare_moveit.sh
 ### Output
 
 ```text
-Summary: 6 packages finished [2.34s]
+Summary: 6 packages finished [10.1s]
   Read the configuration: planner ompl, 4 controllers (left_joint_trajectory_controller, left_gripper_controller, right_joint_trajectory_controller, right_gripper_controller)
 
 Ready. In each terminal that uses MoveIt, run these first.
@@ -77,7 +85,7 @@ Ready. In each terminal that uses MoveIt, run these first.
   source ~/pinklab_robotworld2026/install/setup.bash
 ```
 
-- 6 packages are built, including the ones the config package depends on. The first build took about 10 seconds.
+- 6 packages are built, including the ones the config package depends on. The first build took about 10 seconds; later ones about 2 seconds.
 - The names of the 4 controllers are the same as the 4 actions offered by the trajectory server of Lesson 41.
 
 ## 3. Starting Everything
@@ -303,18 +311,19 @@ python3 42_pl2m_moveit/move_arm.py left ready
 
 ```text
 left_arm: ready pose  →  success
-  62 trajectory points, trajectory length 6.02 s, velocities at every point
-Cup moved: 0.6 cm
-Cup moved: 1.4 cm
-Cup moved: 3.0 cm
-Cup moved: 6.5 cm
-Cup moved: 14.4 cm
-Cup moved: 29.3 cm
-Distance the cup moved from its starting position: 487.0 mm
+  61 trajectory points, trajectory length 5.99 s, velocities at every point
+Cup moved: 2.8 cm
+Cup moved: 6.0 cm
+Cup moved: 13.1 cm
+Cup moved: 27.1 cm
+Cup moved: 54.3 cm
+Cup moved: 108.6 cm
+Distance the cup moved from its starting position: 1486.7 mm
 ```
 
 - The first two lines appear in Terminal 4, and "Cup moved" in Terminal 1. The last line appears when you end Terminal 1 with Ctrl+C.
 - MoveIt says "success", because the arm reached the goal. It did not know the cup was there.
+- This is the run recorded for the video (December 2, 2026): the cup fell off the post and rolled 1.49 m before the simulator was stopped. In an earlier run it was 487.0 mm. How far it rolls depends on how it is hit and on when you stop.
 
 ### Terminal 4: reporting the obstacle
 
@@ -325,13 +334,14 @@ python3 42_pl2m_moveit/move_arm.py left ready
 
 ```text
 Obstacle post_and_cup added: center (0.38, 0.15, 0.29), size (0.08, 0.08, 0.58)
+left_arm: attempt 1 failed (INVALID_MOTION_PLAN), planning again
 left_arm: ready pose  →  success
-  86 trajectory points, trajectory length 8.44 s, velocities at every point
+  65 trajectory points, trajectory length 6.32 s, velocities at every point
 Distance the cup moved from its starting position: 0.0 mm
 ```
 
 - Restart Terminal 1 to put the cup back in place. This time report the obstacle first and then send the same goal.
-- The trajectory grows from 6.02 s to 8.44 s. It is a path that goes around. The cup moved 0.0 mm.
+- In the recorded run the first plan failed and the script planned again (Section 8). The trajectory is longer than without the obstacle (5.99 s → 6.32 s; in an earlier run 6.02 s → 8.44 s). OMPL finds a different path around every time. The cup moved 0.0 mm.
 
 ### The path of the fingertip
 
@@ -365,7 +375,7 @@ done = client.call_async(ApplyPlanningScene.Request(scene=scene))
 
 ### It failed once
 
-- While recording with the obstacle added, planning failed once with `INVALID_MOTION_PLAN`. Sending the same request again succeeded.
+- With the obstacle added, planning sometimes fails with `INVALID_MOTION_PLAN`. It happened in the run recorded for the video, and once before that. Sending the same request again succeeded.
 - OMPL searches for a path randomly. The same request gives a different trajectory every time (72, 71, 77, 80, 86 points), and sometimes it fails.
 - So `move_arm.py` plans again when it fails. The default is up to three times (`--tries`).
 
@@ -397,7 +407,7 @@ for attempt in range(1, args.tries + 1):
 
 - You give MoveIt only a goal. There are two kinds: a joint goal (angles) and a pose goal (fingertip position and orientation).
 - MoveIt finds a collision-free path, adds timing to make a trajectory, and sends it to the trajectory server of Lesson 41.
-- MoveIt avoids only what it has been told about. It hit the cup it did not know (487.0 mm), and went around once it was told (0.0 mm).
+- MoveIt avoids only what it has been told about. It hit the cup it did not know (it rolled 1.49 m), and went around once it was told (0.0 mm).
 - MoveIt does not know the weight of the arm. Sent to the same position, the compensated arm was off by 1.6 mm and the uncompensated arm by 12.9 mm.
 - Planning sometimes fails. The script is set to plan again.
 
@@ -405,7 +415,7 @@ for attempt in range(1, args.tries + 1):
 
 - The obstacle is a single box written in by hand. Detecting obstacles with a camera or lidar was not done.
 - This was not tried inside the booth. Adding the table and the drink stand to the planning scene is done in a later lesson.
-- A failure was seen only once. How often it fails was not counted.
+- A failure was seen twice. How often it fails was not counted.
 - The fingertip error is a value computed from `/tf`. The hand position inside the simulator was not measured directly.
 - Moving the gripper with MoveIt and picking up an object are not done yet.
 - These results were checked on one lesson PC (Isaac Sim 5.1, ROS 2 Jazzy, MoveIt 2).
