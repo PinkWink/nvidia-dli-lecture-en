@@ -461,6 +461,7 @@ z: -0.0007087199110743307
 ```
 
 - Sending 0.25 m/s for about 4 seconds makes `/odom` show 1.03 m. The sending time was not exactly 4 seconds.
+- The robot keeps the last velocity it received. After `timeout` ends the publisher it **keeps driving** until a zero command arrives, so read `/odom` right away or stop it first with `ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist "{}"`. In the run recorded for the video (December 2, 2026), `/odom` was read about 10 seconds later and already showed 3.56 m.
 - The robot was set to start almost touching the ground (2 mm). When it was dropped from 5 cm, the z of `/odom` was off at -0.033.
 
 ## 9. Next Lesson
