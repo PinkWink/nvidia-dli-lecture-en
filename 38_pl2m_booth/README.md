@@ -42,7 +42,7 @@ git pull
 ### Output
 
 ```text
-MuJoCo scene file: /home/pw/nvidia-dli-lecture/work/booth/booth.xml
+MuJoCo scene file: /home/student/nvidia-dli-lecture/work/booth/booth.xml
 393 shapes: box 155, capsule 120, sphere 45, cylinder 39, plane 31, mesh 3
 Of these, 293 are seen by lidar and cameras (group 0), 100 are decoration (group 2)
 25 groups (body), 61 materials (32 image materials), 7 cameras, 7 lights
@@ -121,13 +121,14 @@ if name.startswith("booth_floor"):                # booth deck: one colored quad
 Shapes moved: box 155, capsule 120, sphere 45, cylinder 39, plane 30, mesh 3, not moved 1
 61 materials, 7 cameras, 290 colliders
 30 lights (lamps 12 · big overhead light 1 · interior lights 7 · pink wash 5 · LED strips 5)
-Scene saved: /home/pw/nvidia-dli-lecture/work/booth/booth.usd
-Photo saved: /home/pw/nvidia-dli-lecture/work/booth/photos/booth_bird1.png
+Scene saved: /home/student/nvidia-dli-lecture/work/booth/booth.usd
+Photo saved: /home/student/nvidia-dli-lecture/work/booth/photos/booth_bird1.png
 ...
-Photo saved: /home/pw/nvidia-dli-lecture/work/booth/photos/booth_top.png
+Photo saved: /home/student/nvidia-dli-lecture/work/booth/photos/booth_top.png
 ```
 
 - 392 of the 393 shapes were moved.
+- `/home/student` is the home folder of the lesson PC. Your own home folder appears there.
 
 ### Side by side with MuJoCo
 
