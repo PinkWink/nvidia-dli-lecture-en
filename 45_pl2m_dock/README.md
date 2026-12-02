@@ -235,6 +235,7 @@ Score (ground truth - docking position): front-back +0.3 mm, left-right +3.4 mm,
 
 - One line is printed each time the mode changes. It shows the time, previous mode → new mode, and why it changed. The video at the top was recorded by running the same command (the values differ a little from run to run).
 - With Nav2 it arrived 11.2 cm · 8.2° off. The position after docking is 0.3 mm front-back · 3.4 mm left-right · 0.38° in heading.
+- The numbers change from run to run. In the run recorded for the video (December 2, 2026): drink station, Nav2 16.3 cm · 9.9° off → docked at +1.2 mm front-back · -2.8 mm left-right · -1.33°; consultation table 1, Nav2 11.5 cm · 7.4° off → +2.0 mm · +2.7 mm · -0.00°. Both made one sideways move.
 
 ### NAV2 → SETTLE: Checking That It Has Stopped
 
