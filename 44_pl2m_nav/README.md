@@ -53,7 +53,7 @@ python3 44_pl2m_nav/make_map.py
 ```text
 Original map: 240 × 180 cells, 5 cm per cell, 5428 occupied cells
 Drew the border of the booth: 5914 occupied cells (+486)
-Saved: /home/user/nvidia-dli-lecture/work/booth/booth_map.yaml
+Saved: /home/student/nvidia-dli-lecture/work/booth/booth_map.yaml
 ```
 
 - The original repository includes a map of the booth. The original made it directly from its own MuJoCo scene. We take that map instead of making one with SLAM as in Lesson 17.
@@ -296,7 +296,8 @@ Arrived 12 / 12 times.  Arrival error: distance mean 9.5 cm · max 19.7 cm, head
 | Second | 11 | 0 | 1 |
 | Third (up to the middle of the second lap) | 3 | 2 (41 s · 135 s) | 1 |
 
-- These are the results of running the same three laps three times. The third ran out of the set time (420 s) and did only six legs.
+- These are the results of running the same three laps three times.
+- It also happened in the run recorded for the video (December 2, 2026, `--tour 1`): drinks 0.1 s (the robot was already there), consult_1 17.9 s, consult_2 **timed out at 180 s** standing 7.4 cm from the goal with the heading 71.9° off, home 8.2 s. Arrived 3 / 4. A first take of the same lap arrived 4 / 4 (mean 8.0 cm). The third ran out of the set time (420 s) and did only six legs.
 - On the legs that took long, the robot was standing about 9 cm past the goal. That is outside the 8 cm tolerance, so it had not arrived, and it kept turning in place trying to go back. Nav2 printed `Failed to make progress`.
 - We did not fix this in this lesson. The docking of Lesson 45 cancels the goal and moves on to the mode that looks at the marker when Nav2 does not advance near the goal.
 
