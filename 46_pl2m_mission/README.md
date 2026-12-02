@@ -94,6 +94,7 @@ ros2 launch 45_pl2m_dock/dock.launch.py rsp:=false
 ```
 
 - These are Nav2 of Lesson 44 and the marker-finding node of Lesson 45. They are ready when `Managed nodes are active` appears.
+- If `Managed nodes are active` does not appear within about 30 seconds, stop Nav2 with Ctrl+C and launch it again. While recording the video it once stopped after `failed to send response to /map_server/change_state (timeout)` and never became active; started again, it was ready in 5 seconds. This is the startup problem seen in Lesson 35.
 
 ### Code: What Is Combined into the Scene
 
@@ -170,6 +171,7 @@ python3 46_pl2m_mission/mission.py
 
 - If the robot stood perfectly square, the place position would be ahead 0.515 · left 0.151 m. With the values handed over by docking (+0.000 m · -1.1°) put in, it became 0.518 · 0.140 m.
 - One mission took 161 s (it started at 10 s and ended at 172 s).
+- In the run recorded for the video (December 2, 2026) the mission took 145 s. Nav2 arrived all three times (14.7 cm · 9.0 cm · 12.6 cm off), docking at the drink station needed one sideways move and at the consultation table none, and the pink cup ended at (6.069, -1.750), 1 mm from the intended position.
 
 ### Where the Cup Was Placed
 
