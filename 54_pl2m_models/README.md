@@ -22,7 +22,7 @@
 | Model that finds the cups | A YOLO we trained | A downloaded OWLv2 |
 | Preparation | 400 images of data + 1 minute of training | None. Write the name as text |
 | What it can find | The three trained classes | Anything that can be written as text |
-| Per image | 19 ms | 538 ms |
+| Per image | 18 ms | 566 ms |
 
 - A downloaded model needs no preparation and finds anything. In return it is slow, and it sometimes finds the wrong thing. This lesson measures how much.
 
@@ -56,7 +56,7 @@
 ```
 
 ```text
-5.22.0
+5.25.0
 ```
 
 - They are added to the virtual environment of Lesson 28. The version above is the one on the lesson PC.
@@ -94,8 +94,8 @@ cd ~/nvidia-dli-lecture
 ### Find by name (OWLv2)
 
 ```text
-[Find by name] load 2.8 s, 539 ms per image.  Found: 5
-  a pink cup     score 0.39  box (175, 344) ~ (221, 431)  →  relative to the robot: front 0.512 · left +0.151 m  (3.0 mm from ground truth)
+[Find by name] load 3.3 s, 566 ms per image.  Found: 5
+  a pink cup     score 0.41  box (174, 344) ~ (221, 431)  →  relative to the robot: front 0.512 · left +0.151 m  (2.9 mm from ground truth)
   a blue cup     score 0.45  box (299, 343) ~ (340, 430)  →  relative to the robot: front 0.512 · left +0.000 m  (3.4 mm from ground truth)
   a yellow cup   score 0.46  box (419, 343) ~ (465, 430)  →  relative to the robot: front 0.512 · left -0.151 m  (2.8 mm from ground truth)
 ```
@@ -118,34 +118,34 @@ found = self.processor.image_processor.post_process_object_detection(self.model(
 ### Guessing distance from one photo (Depth Anything V2)
 
 ```text
-[Guess distance from one image] load 0.6 s, 101 ms per image
-  Compared with the depth image: median error 9 %, pixels within 10 % 52 %
-  a pink cup     distance: depth image 0.488 m,  guess 0.517 m  (+2.9 cm)
-  a blue cup     distance: depth image 0.488 m,  guess 0.506 m  (+1.8 cm)
-  a yellow cup   distance: depth image 0.488 m,  guess 0.499 m  (+1.1 cm)
+[Guess distance from one image] load 0.4 s, 93 ms per image
+  Compared with the depth image: median error 12 %, pixels within 10 % 43 %
+  a pink cup     distance: depth image 0.488 m,  guess 0.508 m  (+2.0 cm)
+  a blue cup     distance: depth image 0.488 m,  guess 0.496 m  (+0.8 cm)
+  a yellow cup   distance: depth image 0.488 m,  guess 0.494 m  (+0.6 cm)
 ```
 
-- Without a depth sensor, it gives a distance for every pixel from the color image alone. The shape looks plausible and the values are off by about 9 %.
-- The distance to the cups is wrong by 1 ~ 3 cm. Some of that exceeds the margin for picking a cup (1.9 cm).
+- Without a depth sensor, it gives a distance for every pixel from the color image alone. The shape looks plausible and the values are off by about 12 % (9 % in other runs).
+- The distance to the cups is wrong by 0.6 ~ 2.0 cm here, and by up to 2.9 cm in another run. Some of that exceeds the margin for picking a cup (1.9 cm).
 
 ### What each pixel is (OneFormer)
 
 ```text
-[What each pixel is] load 2.1 s, 210 ms per image
-  chair 29 %,  table 24 %,  wall 21 %,  floor 17 %,  bench 6 %,  step, stair 2 %,  glass, drinking glass 1 %
+[What each pixel is] load 2.2 s, 209 ms per image
+  table 31 %,  chair 28 %,  wall 19 %,  floor 17 %,  step, stair 3 %,  glass, drinking glass 2 %,  lamp 0 %
 ```
 
 - It gives every pixel one of 150 names. It called the drink stand `table` and the cups `glass`.
-- It called 29 % of the image `chair`, and the picture shows that the person models are in that area. It did not see the person models made of capsules as people.
+- It called 28 % of the image `chair`, and the picture shows that the person models are in that area. It did not see the person models made of capsules as people.
 
 ### Ask in words (Qwen3-VL)
 
 ```text
-[Ask in words] load 2.1 s
+[Ask in words] load 5.5 s
   Q: How many cups are on the pink table? Answer with a number.
-  A: 0   (0.4 s)
+  A: 0   (0.6 s)
   Q: What colors are the cups on the table, from left to right?
-  A: Based on the image provided, the cups on the table are colored as follows, from left to right: - **Pink** - **Blue** - **Yellow**   (0.9 s)
+  A: Based on the image provided, the cups on the table are colored as follows, from left to right: - **Pink** - **Blue** - **Yellow**   (0.8 s)
   Q: Is there a person in the image? Answer yes or no.
   A: yes   (0.2 s)
 ```
@@ -160,7 +160,7 @@ found = self.processor.image_processor.post_process_object_detection(self.model(
 
 | Where the robot stood | Cups | Error of the three cups (horizontal distance from ground truth) |
 |---|---|---|
-| Docked position | Home positions | 3.0 · 3.4 · 2.8 mm |
+| Docked position | Home positions | 2.9 · 3.4 · 2.8 mm |
 | Docked position | Random (`--shuffle 3`) | 1.6 · 3.6 · 1.3 mm |
 | Nav2 goal (1.1 m) | Home positions | 0.9 · 0.2 · 0.8 mm |
 | Nav2 goal | Random (`--shuffle 2`) | 1.7 · 0.5 mm · **1.32 m** |
@@ -183,10 +183,10 @@ found = self.processor.image_processor.post_process_object_detection(self.model(
 
 | Model | Load | Per image |
 |---|---|---|
-| Find by name | 2.8 s | 538 ms |
-| Distance guess | 0.6 s | 101 ms |
-| What each pixel is | 2.1 s | 210 ms |
-| Ask in words | 2.1 s | 0.2 ~ 0.9 s (depending on the length of the answer) |
+| Find by name | 3.3 s | 566 ms |
+| Distance guess | 0.4 s | 93 ms |
+| What each pixel is | 2.2 s | 209 ms |
+| Ask in words | 5.5 s | 0.2 ~ 0.8 s (depending on the length of the answer) |
 
 - Measured while the simulator was using the same GPU. These are the values after the models had already been downloaded.
 - That is about two images per second. It is too slow to look while moving, so it is used by standing and looking, then moving, repeatedly.
@@ -209,20 +209,20 @@ found = self.processor.image_processor.post_process_object_detection(self.model(
 
 ```text
 Looking for: 'a round white table'.  Distance measured by the depth sensor
-[  7.5 s] SEARCH    not visible: turning left 25°
-[  9.6 s] SEEN      score 0.45 · to the left +28.7° · distance 1.43 m
-[  9.6 s] AIM       turning +28.7°
-[ 11.8 s] SEEN      score 0.55 · to the left -0.3° · distance 1.64 m
-[ 11.8 s] APPROACH  moving forward 0.32 m
-[ 14.7 s] SEEN      score 0.55 · to the left -0.2° · distance 1.32 m
-[ 14.7 s] APPROACH  moving forward 0.16 m
-[ 16.5 s] SEEN      score 0.50 · to the left -0.4° · distance 0.92 m
-[ 16.5 s] ARRIVED   stopped 0.92 m in front of it
-Scoring (ground truth): robot (5.59, -2.82).  In the facing direction, consultation table 1: 0.85 m to the edge,  0.5° off that direction
+[ 48.6 s] SEARCH    not visible: turning left 25°
+[ 50.8 s] SEEN      score 0.46 · to the left +28.5° · distance 1.43 m
+[ 50.8 s] AIM       turning +28.5°
+[ 53.0 s] SEEN      score 0.55 · to the left -0.6° · distance 1.64 m
+[ 53.0 s] APPROACH  moving forward 0.32 m
+[ 55.9 s] SEEN      score 0.54 · to the left -0.9° · distance 1.31 m
+[ 55.9 s] APPROACH  moving forward 0.15 m
+[ 57.9 s] SEEN      score 0.50 · to the left -0.9° · distance 0.91 m
+[ 57.9 s] ARRIVED   stopped 0.91 m in front of it
+Scoring (ground truth): robot (5.59, -2.81).  In the facing direction, consultation table 1: 0.85 m to the edge,  1.1° off that direction
 ```
 
 - Neither a map nor Nav2 was used. At first the table was not visible, so the robot turned 25°. Once it was visible, the robot turned toward it and approached in two steps.
-- It was told to stop 1 m in front, and it stopped 0.85 m from the edge of the table. The heading is within 0.5°.
+- It was told to stop 1 m in front, and it stopped 0.85 m from the edge of the table. The heading is within 1.1°.
 
 ### Code: look, move, look again
 
@@ -276,12 +276,12 @@ robot.drive(min((distance - args.stop) * 0.5, STEP_LIMIT))       # go only half 
 ```
 
 ```text
-[ 16.3 s] ARRIVED   stopped 0.92 m in front of it
-Scoring (ground truth): robot (5.58, -2.82).  In the facing direction, drink stand: 2.19 m to the edge,  23.0° off that direction
+[ 21.5 s] ARRIVED   stopped 0.92 m in front of it
+Scoring (ground truth): robot (5.59, -2.81).  In the facing direction, drink stand: 2.18 m to the edge,  22.9° off that direction
 ```
 
-- It was told to find the drink stand with the pink top, but it went to the same place as above, that is, in front of the consultation table. The drink stand is 2.19 m away.
-- The picture shows why. The drink stand is almost hidden behind a person in pink clothes, and the highest score for `a pink table` (0.26) is a box covering the whole lower part of the image.
+- It was told to find the drink stand with the pink top, but it went to the same place as above, that is, in front of the consultation table. The drink stand is 2.18 m away.
+- The picture shows why. The drink stand is almost hidden behind a person in pink clothes, and the highest score for `a pink table` (0.26) is a box covering the whole lower part of the image. In the run of the video the scores on the way were 0.35 ~ 0.38, and the robot went to the same wrong place.
 - The program said "ARRIVED". Whether what it found is right is something this program cannot know.
 
 ## 6. Things to Try
