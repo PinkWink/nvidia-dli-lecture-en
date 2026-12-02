@@ -14,7 +14,7 @@
 ### The result of this lesson
 
 - The colored arrows are the goal, which changes every 4 seconds. The left arm brings its hand to that position and orientation.
-- What moves the arm is not MoveIt but a neural network trained for 6 minutes. It gets to within 5.4 mm of the goal on average, and 3.0° in orientation.
+- What moves the arm is not MoveIt but a neural network trained for 6 minutes. It gets to within 5.9 mm of the goal on average, and 2.9° in orientation.
 
 ### The task: Reach
 
@@ -34,7 +34,7 @@
 |---|---|---|
 | What moves the arm | Plans a path each time | Put in the observation and the action comes out at once |
 | Obstacles | Avoids the ones it was told about | Does not know them |
-| Error at the fingertip | 1.6 mm (compensated arm) | 5.4 mm |
+| Error at the fingertip | 1.6 mm (compensated arm) | 5.9 mm |
 | Preparation | The robot's configuration files | Set up the task and train for 6 minutes |
 
 - The policy does not know obstacles, because this task had nothing to avoid.
@@ -61,14 +61,14 @@ cd ~/IsaacLab
 
 ```text
                       Learning iteration 999/1000
-                       Computation: 388431 steps/s (collection: 0.204s, learning 0.049s)
+                       Computation: 363576 steps/s (collection: 0.218s, learning 0.052s)
                        Mean reward: 0.58
     Metrics/ee_pose/position_error: 0.0107
  Metrics/ee_pose/orientation_error: 0.2536
-Training time: 264.42 seconds
+Training time: 272.47 seconds
 ```
 
-- Isaac Lab 2.3.2 includes a single-arm OpenArm Reach task. 1,000 updates with 4,096 robots took 4 minutes 24 seconds.
+- Isaac Lab 2.3.2 includes a single-arm OpenArm Reach task. 1,000 updates with 4,096 robots took 4 minutes 32 seconds.
 - At the end the position error is 1.07 cm and the orientation error 0.25 rad (14.5°). It is the average over every step during training, so it includes the moments right after the goal changed.
 
 ### The task settings
@@ -218,14 +218,14 @@ WIDE_BOX: 817 poses inside the box (16 within 35° of the grasp orientation),  f
 ```
 
 ```text
-                       Computation: 247442 steps/s (collection: 0.338s, learning 0.059s)
-    Metrics/ee_pose/position_error: 0.0059
- Metrics/ee_pose/orientation_error: 0.0519
-Training time: 375 s
-Saved: /home/user/nvidia-dli-lecture/work/reach_logs/2026-11-22_17-58-51
+                       Computation: 254724 steps/s (collection: 0.325s, learning 0.061s)
+    Metrics/ee_pose/position_error: 0.0057
+ Metrics/ee_pose/orientation_error: 0.0525
+Training time: 390 s
+Saved: /home/user/nvidia-dli-lecture/work/reach_logs/2026-12-02_16-49-12
 ```
 
-- It took 6 minutes 15 seconds. That is slower than the single-arm task (4 minutes 24 seconds). PL-2M has 20 joints, so there is more to compute.
+- It took 6 minutes 30 seconds. That is slower than the single-arm task (4 minutes 32 seconds). PL-2M has 20 joints, so there is more to compute.
 
 ### Terminal: evaluation
 
@@ -234,8 +234,8 @@ Saved: /home/user/nvidia-dli-lecture/work/reach_logs/2026-11-22_17-58-51
 ```
 
 ```text
-768 goals.  Position error: mean 5.4 mm · max 20.8 mm · within 2 cm 100 %
-            Orientation error: mean 3.0° · max 11.8°
+768 goals.  Position error: mean 5.9 mm · max 23.6 mm · within 2 cm 100 %
+            Orientation error: mean 2.9° · max 8.4°
 ```
 
 - This collects how far the hand is from the goal just before the goal changes. 256 robots with three goals each make 768.
@@ -245,7 +245,7 @@ Saved: /home/user/nvidia-dli-lecture/work/reach_logs/2026-11-22_17-58-51
 
 | What was changed | Option | Position error | Within 2 cm | Orientation error |
 |---|---|---|---|---|
-| (default) | | 5.4 mm | 100 % | 3.0° |
+| (default) | | 5.9 mm | 100 % | 2.9° |
 | The wide box for the goals | `--wide` | 96.1 mm | 2 % | 4.2° |
 | The carry pose as the start pose | `--carry_start` | 42.7 mm | 12 % | 11.5° |
 | Orientation varied widely (roll ±30° · yaw ±20°) | `--full_twist` | 5.8 mm | 99 % | 6.8° |
@@ -254,7 +254,7 @@ Saved: /home/user/nvidia-dli-lecture/work/reach_logs/2026-11-22_17-58-51
 - Placing goals out of reach leaves 9.6 cm. It is an error that does not shrink no matter how long you train.
 - With the start pose at a joint limit, 4.3 cm remains. The joint cannot follow the target angle the policy outputs.
 - Widening the orientation range left the position almost unchanged. At first this was thought to be the cause and the range was narrowed, but measuring showed it was not.
-- All five are values from a single training run each.
+- All five are values from a single training run each. The default row is the run shown in the video; the other four rows are from earlier runs (the default then gave 5.4 mm · 3.0°).
 
 ### What was seen while fixing
 
@@ -263,7 +263,7 @@ Saved: /home/user/nvidia-dli-lecture/work/reach_logs/2026-11-22_17-58-51
 | 1 | Box set by guess + carry pose | 62 mm |
 | 2 | Only the box moved into reach | 92 mm |
 | 3 | Logged how the policy moves | Joint 6 is at its limit for 83 % of the goals |
-| 4 | Changed the start pose | 5.4 mm |
+| 4 | Changed the start pose | 5.4 mm (5.9 mm in the run of the video) |
 
 - In step 2 the error grew instead, so the cause was searched for again. Looking only at the hand position did not show it. Only after logging the joint angles did the limit become visible.
 - The boxes of steps 1 · 2 were slightly different from the current one. "Changing one thing at a time" above was measured again with the current settings.
