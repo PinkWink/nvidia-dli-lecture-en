@@ -17,7 +17,7 @@
 
 - Four moments picked from one recording of Pinky Pro driving around Pink City on its own. The top row is the camera image, the bottom row is depth, and the title is the velocity command given to the robot at that moment.
 - It is data in which images are paired with velocity commands. This is the form used to train a driving model.
-- Recording 120 seconds of simulator time took 37 seconds, and rendering 1204 images took 84 seconds.
+- Recording 120 seconds of simulator time took 38 seconds, and rendering 1203 images took 88 seconds.
 
 ### What MobilityGen does
 
@@ -177,15 +177,15 @@ class PinkyCamera(Module):
 ```
 
 ```text
-8 recordings, 120 s of simulator time run in 37 s  → …/work/mobilitygen/recordings
-  2026-11-22_20-22-54-246242     5251 steps ·  21.9 s
-  2026-11-22_20-23-00-890933     4816 steps ·  20.1 s
-  2026-11-22_20-23-07-058313     1077 steps ·   4.5 s
+8 recordings, 120 s of simulator time run in 38 s  → …/work/mobilitygen/recordings
+  2026-12-02_18-14-40-738674     5251 steps ·  21.9 s
+  2026-12-02_18-14-47-570156     4816 steps ·  20.1 s
+  2026-12-02_18-14-53-917611     1078 steps ·   4.5 s
   …
 ```
 
 - The robot is placed at a random position, finds a path to a random goal and follows it. On arrival it is placed again at a new position and a new recording starts.
-- Nothing is rendered to the screen, so it is faster than real time. 120 seconds ran in 37 seconds.
+- Nothing is rendered to the screen, so it is faster than real time. 120 seconds ran in 38 seconds.
 
 ### Code: what the Build button does
 
@@ -221,7 +221,7 @@ for count in range(steps):
 ### What one recording holds
 
 ```text
-2026-11-22_20-22-54-246242/
+2026-12-02_18-14-40-738674/
   config.json            names of the robot · scenario · scene
   occupancy_map/         the map used then
   stage.usd              a copy of the scene
@@ -271,10 +271,10 @@ for count in range(steps):
 ```
 
 ```text
-[1/8] 2026-11-22_20-22-54-246242  5251 steps → 219 images
-[2/8] 2026-11-22_20-23-00-890933  4816 steps → 201 images
+[1/8] 2026-12-02_18-14-40-738674  5251 steps → 219 images
+[2/8] 2026-12-02_18-14-47-570156  4816 steps → 201 images
 …
-1204 images rendered in 84 s (14.3 per second), 86 MB  → …/work/mobilitygen/replays
+1203 images rendered in 88 s (13.7 per second), 86 MB  → …/work/mobilitygen/replays
 ```
 
 - For each recording, one image is rendered every 24 steps, that is, 10 per second. Color images (`.jpg`) and depth images (`.png`) appear under `replays/`.
@@ -337,10 +337,10 @@ python3 55_pinky_mobilitygen/read_data.py
 ```text
 …/work/mobilitygen/replays: 8 recordings.  Robot PinkyRobot, scenario RandomPathFollowingScenario
 What one state holds: target_path (5, 2), robot.action (2,), robot.position (3,), …
-  [0] 20-22-54   21.8 s · 2.54 m · 219 images, distance left to the goal 0.09 m
-  [1] 20-23-00   20.0 s · 2.33 m · 201 images, distance left to the goal 0.09 m
+  [0] 18-14-40   21.8 s · 2.54 m · 219 images, distance left to the goal 0.09 m
+  [1] 18-14-47   20.0 s · 2.33 m · 201 images, distance left to the goal 0.09 m
   …
-Total 120 s · 13.9 m · 1204 images
+Total 120 s · 13.9 m · 1203 images
 Velocity commands: linear mean 0.116 m/s,  angular |ω| mean 0.25 rad/s,  turning left 16 % · straight 67 % · right 17 %
 ```
 
