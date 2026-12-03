@@ -99,7 +99,8 @@ ranges=mdp.UniformPoseCommandCfg.Ranges(
 ### Terminal
 
 ```bash
-./isaaclab.sh -p scripts/reinforcement_learning/rsl_rl/train.py --task Isaac-Reach-OpenArm-v0 --headless env.rewards.end_effector_orientation_tracking.weight=0.0
+./isaaclab.sh -p scripts/reinforcement_learning/rsl_rl/train.py --task Isaac-Reach-OpenArm-v0 --headless \
+    env.rewards.end_effector_orientation_tracking.weight=0.0
 ```
 
 - A value starting with `env.` at the end of the command line makes the task run with that setting changed. The file does not need to be edited.

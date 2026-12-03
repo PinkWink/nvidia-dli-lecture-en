@@ -179,7 +179,8 @@ def on_shutdown(self):
 def move_cup(prim, x, y):
     place = prim.GetAttribute("xformOp:translate")
     before = place.Get()
-    omni.kit.commands.execute("ChangeProperty", prop_path=Sdf.Path(place.GetPath()), value=Gf.Vec3d(x, y, before[2]), prev=before)
+    omni.kit.commands.execute("ChangeProperty", prop_path=Sdf.Path(place.GetPath()),
+                              value=Gf.Vec3d(x, y, before[2]), prev=before)
 ```
 
 - The value is not written directly (`place.Set(...)`) but run as a command. A command remembers what was changed to what, so it can be undone.

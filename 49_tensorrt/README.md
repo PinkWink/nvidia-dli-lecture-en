@@ -64,7 +64,7 @@ Boxes: cup_pink 131,  cup_blue 138,  cup_yellow 141,  images with no cup 6
 ### The TensorRT Package
 
 ```bash
-~/yolo_venv/bin/pip install tensorrt "nvidia-modelopt[onnx]>=0.44"
+~/yolo_venv/bin/pip install tensorrt "nvidia-modelopt[onnx]>=0.44" nvidia-curand
 ~/yolo_venv/bin/python -c "import tensorrt; print(tensorrt.__version__)"
 ```
 
@@ -73,6 +73,7 @@ Boxes: cup_pink 131,  cup_blue 138,  cup_yellow 141,  images with no cup 6
 ```
 
 - `pip install tensorrt` installed version 11.5.0.63 here (about 8 minutes the first time; the download is large). With TensorRT 11 the FP16 engine also needs `nvidia-modelopt`. ultralytics tries to install it by itself, but on the lesson PC that failed (`No matching distribution found for torch==2.15.0+cu132`) and the export stopped with `No module named 'modelopt'`. Installing it by hand as above works.
+- `nvidia-curand` is for ONNX Runtime. Without it, `onnxruntime-gpu` 1.30 (installed by ultralytics the first time ONNX is used) cannot load `libcurand.so.10` in a freshly created environment, silently falls back to `CPUExecutionProvider`, and the ONNX rows of section 3 come out several times slower. Check for `with CUDAExecutionProvider` in the output. The video was recorded in an environment where the library was already present, so the command on screen does not show the extra package.
 
 ## 3. Converting and Comparing
 

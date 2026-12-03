@@ -181,10 +181,10 @@ Proposal: at (8.30, -3.70), boxes stacked 5 high (height 1.25 m), each layer shi
 Proposal: at (8.30, -3.70), boxes stacked 7 high (height 1.75 m), each layer shifted by up to 20 cm
   Closest distance to a path 0.61 m (mission_yellow)  →  OK (clearance 0.40 m)
   Nearest furniture 0.18 m (Parts/pop_161)
-  After 3 s: 5 moved away: box_3 height 0.62 → 0.20 m · sideways 59 cm,  box_4 height 0.87 → 0.15 m · sideways 45 cm, ...
+  After 3 s: 5 moved away: box_3 height 0.62 → 0.20 m · sideways 59 cm,  box_4 height 0.87 → 0.15 m · sideways 45 cm,  box_5 height 1.12 → 0.42 m · sideways 42 cm,  box_6 height 1.37 → 0.15 m · sideways 49 cm,  box_7 height 1.62 → 0.15 m · sideways 86 cm
 ```
 
-- Even a spot that does not block a path is no use if the stack falls over. A fallen box went as far as 59 cm sideways. That uses up almost all of the margin to the path (0.61 m).
+- Even a spot that does not block a path is no use if the stack falls over. The five fallen boxes went 42 ~ 86 cm sideways. The farthest, 86 cm, is more than the distance to the path (0.61 m).
 
 ### Number of layers and shift
 
