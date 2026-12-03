@@ -423,7 +423,8 @@ Right  success          1.65           1.65           0.05
 ### Why
 
 ```python
-if wire_effort:      # wired like this, the message's effort goes in as joint force and overwrites the force added for gravity compensation
+if wire_effort:      # wired like this, the message's effort goes in as joint force
+                     # and overwrites the force added for gravity compensation
     connects += [("SubscribeJointState.outputs:effortCommand", "ArticulationController.inputs:effortCommand")]
 ```
 

@@ -158,7 +158,8 @@ class Pl2mReachEnvCfg(ReachEnvCfg):
         super().__post_init__()
         self.scene.robot = PL2M_CFG.replace(prim_path="{ENV_REGEX_NS}/Robot")
         self.scene.table = None
-        self.actions.arm_action = mdp.JointPositionActionCfg(asset_name="robot", joint_names=[ARM], scale=0.5, use_default_offset=True)
+        self.actions.arm_action = mdp.JointPositionActionCfg(
+            asset_name="robot", joint_names=[ARM], scale=0.5, use_default_offset=True)
         self.commands.ee_pose.body_name = HAND
         set_target_box(self, TARGET_BOX)
 ```

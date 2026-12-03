@@ -180,7 +180,8 @@ for box in found["data"]:
 ### Terminal: YOLO11n, 40 epochs
 
 ```bash
-~/yolo_venv/bin/yolo detect train data=work/cup_yolo/data.yaml model=yolo11n.pt epochs=40 imgsz=640 project=$PWD/work/cup_train name=cups
+~/yolo_venv/bin/yolo detect train data=work/cup_yolo/data.yaml model=yolo11n.pt epochs=40 imgsz=640 \
+    project=$PWD/work/cup_train name=cups
 ```
 
 ```text

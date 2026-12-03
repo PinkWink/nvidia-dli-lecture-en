@@ -100,7 +100,8 @@ TensorRT FP16     best_fp16.engine            7.2            12    0.996     0.9
 ```python
 if kind == "onnx":
     return YOLO(source).export(format="onnx", imgsz=SIZE, simplify=True), time.time() - started
-made = YOLO(source).export(format="engine", imgsz=SIZE, device=0, half=(kind == "fp16"))     # to a TensorRT engine by way of ONNX
+# to a TensorRT engine by way of ONNX
+made = YOLO(source).export(format="engine", imgsz=SIZE, device=0, half=(kind == "fp16"))
 ```
 
 - `format="engine"` is the TensorRT engine. With `half=True` it is built as FP16.
@@ -109,8 +110,9 @@ made = YOLO(source).export(format="engine", imgsz=SIZE, device=0, half=(kind == 
 ### Code: Measuring Under the Same Conditions
 
 ```python
-result = YOLO(file, task="detect").val(data=test_data(), imgsz=SIZE, batch=1, rect=False, device=0, verbose=False, plots=False, ...)
-speed = result.speed                                                       # time taken per image [ms]: preprocess · inference · postprocess
+result = YOLO(file, task="detect").val(data=test_data(), imgsz=SIZE, batch=1, rect=False,
+                                       device=0, verbose=False, plots=False, ...)
+speed = result.speed     # time taken per image [ms]: preprocess · inference · postprocess
 ```
 
 - Images go in one at a time (`batch=1`). That is because the robot's camera gives one image at a time.
@@ -209,7 +211,8 @@ source ~/pinklab_robotworld2026/install/setup.bash
 ### Terminal: Training with a Large Model
 
 ```bash
-~/yolo_venv/bin/yolo detect train data=work/cup_yolo/data.yaml model=yolo11m.pt epochs=40 imgsz=640 project=$PWD/work/cup_train name=cups_m
+~/yolo_venv/bin/yolo detect train data=work/cup_yolo/data.yaml model=yolo11m.pt epochs=40 imgsz=640 \
+    project=$PWD/work/cup_train name=cups_m
 ```
 
 ```text
