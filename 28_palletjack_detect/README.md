@@ -14,7 +14,8 @@
 sudo apt install python3-venv
 python3 -m venv ~/yolo_venv
 ~/yolo_venv/bin/pip install ultralytics
-~/yolo_venv/bin/python -c "import torch, ultralytics; print(torch.__version__, torch.cuda.is_available(), ultralytics.__version__)"
+~/yolo_venv/bin/python -c \
+    "import torch, ultralytics; print(torch.__version__, torch.cuda.is_available(), ultralytics.__version__)"
 ```
 
 ```text
@@ -45,7 +46,8 @@ python3 -m venv ~/yolo_venv
 ```bash
 cd ~/nvidia-dli-lecture
 git pull
-~/yolo_venv/bin/python 28_palletjack_detect/to_yolo.py work/palletjack_dataset/warehouse work/palletjack_dataset/plain
+~/yolo_venv/bin/python 28_palletjack_detect/to_yolo.py work/palletjack_dataset/warehouse \
+    work/palletjack_dataset/plain
 ```
 
 ```text
@@ -103,7 +105,8 @@ names:
 
 ```bash
 cd ~/nvidia-dli-lecture/work
-~/yolo_venv/bin/yolo detect train model=yolo11n.pt data=$PWD/palletjack_yolo/data.yaml epochs=40 imgsz=640 batch=16 project=$PWD/palletjack_runs name=all
+~/yolo_venv/bin/yolo detect train model=yolo11n.pt data=$PWD/palletjack_yolo/data.yaml \
+    epochs=40 imgsz=640 batch=16 project=$PWD/palletjack_runs name=all
 ```
 
 ```text
@@ -122,7 +125,8 @@ Results saved to /home/myname/nvidia-dli-lecture/work/palletjack_runs/all
 ### The 100-image model
 
 ```bash
-~/yolo_venv/bin/yolo detect train model=yolo11n.pt data=$PWD/palletjack_yolo_plain/data.yaml epochs=40 imgsz=640 batch=16 project=$PWD/palletjack_runs name=plain
+~/yolo_venv/bin/yolo detect train model=yolo11n.pt data=$PWD/palletjack_yolo_plain/data.yaml \
+    epochs=40 imgsz=640 batch=16 project=$PWD/palletjack_runs name=plain
 ```
 
 - Lesson PC: 28 seconds. The resulting model is `palletjack_runs/plain/weights/best.pt`.
@@ -136,8 +140,10 @@ Results saved to /home/myname/nvidia-dli-lecture/work/palletjack_runs/all
 ### Validation commands
 
 ```bash
-~/yolo_venv/bin/yolo detect val model=palletjack_runs/plain/weights/best.pt data=$PWD/palletjack_yolo/data.yaml project=$PWD/palletjack_runs name=val_plain
-~/yolo_venv/bin/yolo detect val model=palletjack_runs/all/weights/best.pt data=$PWD/palletjack_yolo/data.yaml project=$PWD/palletjack_runs name=val_all
+~/yolo_venv/bin/yolo detect val model=palletjack_runs/plain/weights/best.pt \
+    data=$PWD/palletjack_yolo/data.yaml project=$PWD/palletjack_runs name=val_plain
+~/yolo_venv/bin/yolo detect val model=palletjack_runs/all/weights/best.pt \
+    data=$PWD/palletjack_yolo/data.yaml project=$PWD/palletjack_runs name=val_all
 ```
 
 ```text
@@ -184,8 +190,10 @@ ls sdg_workflow/images/loco_palletjacks | wc -l
 ### Detecting with the two models
 
 ```bash
-~/yolo_venv/bin/yolo detect predict model=palletjack_runs/plain/weights/best.pt source=sdg_workflow/images/loco_palletjacks conf=0.4 project=$PWD/palletjack_runs name=loco_plain
-~/yolo_venv/bin/yolo detect predict model=palletjack_runs/all/weights/best.pt source=sdg_workflow/images/loco_palletjacks conf=0.4 project=$PWD/palletjack_runs name=loco_all
+~/yolo_venv/bin/yolo detect predict model=palletjack_runs/plain/weights/best.pt \
+    source=sdg_workflow/images/loco_palletjacks conf=0.4 project=$PWD/palletjack_runs name=loco_plain
+~/yolo_venv/bin/yolo detect predict model=palletjack_runs/all/weights/best.pt \
+    source=sdg_workflow/images/loco_palletjacks conf=0.4 project=$PWD/palletjack_runs name=loco_all
 ```
 
 - `conf=0.4` means only boxes with a confidence of 0.4 or higher are drawn.

@@ -178,7 +178,8 @@ Do you accept? [y/n]
 ```bash
 ros2 launch isaac_ros_examples isaac_ros_examples.launch.py launch_fragments:=unet \
     interface_specs_file:=${ISAAC_ROS_WS}/isaac_ros_assets/isaac_ros_unet/quickstart_interface_specs.json \
-    engine_file_path:=${ISAAC_ROS_WS}/isaac_ros_assets/models/peoplesemsegnet/deployable_quantized_vanilla_unet_onnx_v2.0/1/model.plan \
+    engine_file_path:=${ISAAC_ROS_WS}/isaac_ros_assets/models/peoplesemsegnet/\
+deployable_quantized_vanilla_unet_onnx_v2.0/1/model.plan \
     input_binding_names:=['input_1:0']
 ```
 

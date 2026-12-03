@@ -185,7 +185,8 @@ Training time: 180.63 seconds
 ### Training for only 30 iterations
 
 ```bash
-./isaaclab.sh -p scripts/reinforcement_learning/rsl_rl/train.py --task Isaac-Velocity-Flat-Anymal-C-v0 --max_iterations 30 --run_name gui
+./isaaclab.sh -p scripts/reinforcement_learning/rsl_rl/train.py --task Isaac-Velocity-Flat-Anymal-C-v0 \
+    --max_iterations 30 --run_name gui
 ```
 
 - Without `--headless` a window opens. `--max_iterations 30` runs only 30 iterations.
@@ -218,7 +219,8 @@ ls logs/rsl_rl/anymal_c_flat/
 ### Playback command
 
 ```bash
-./isaaclab.sh -p scripts/reinforcement_learning/rsl_rl/play.py --task Isaac-Velocity-Flat-Anymal-C-Play-v0 --num_envs 32 --load_run 2026-12-02_06-39-12
+./isaaclab.sh -p scripts/reinforcement_learning/rsl_rl/play.py --task Isaac-Velocity-Flat-Anymal-C-Play-v0 \
+    --num_envs 32 --load_run 2026-12-02_06-39-12
 ```
 
 - Give `--load_run` the folder name seen above.

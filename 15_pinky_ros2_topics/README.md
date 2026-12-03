@@ -135,7 +135,8 @@ ros2 topic echo /camera/image_raw --once --no-arr
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-ros2 run robot_state_publisher robot_state_publisher --ros-args -p use_sim_time:=true -p robot_description:="$(cat ~/nvidia-dli-lecture/work/pinky_description/urdf/pinky.urdf)"
+ros2 run robot_state_publisher robot_state_publisher --ros-args -p use_sim_time:=true \
+    -p robot_description:="$(cat ~/nvidia-dli-lecture/work/pinky_description/urdf/pinky.urdf)"
 ```
 
 - Terminal 3:

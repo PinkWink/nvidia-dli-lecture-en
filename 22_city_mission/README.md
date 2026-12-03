@@ -28,14 +28,17 @@ cd ~/nvidia-dli-lecture
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-ros2 run robot_state_publisher robot_state_publisher --ros-args -p use_sim_time:=true -p robot_description:="$(cat ~/nvidia-dli-lecture/work/pinky_description/urdf/pinky.urdf)"
+ros2 run robot_state_publisher robot_state_publisher --ros-args -p use_sim_time:=true \
+    -p robot_description:="$(cat ~/nvidia-dli-lecture/work/pinky_description/urdf/pinky.urdf)"
 ```
 
 ## 4. Terminal 3: Localization (Map Server + AMCL)
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-ros2 launch nav2_bringup localization_launch.py map:=$HOME/nvidia-dli-lecture/work/pink_city/pink_city_map.yaml params_file:=$HOME/nvidia-dli-lecture/18_pinky_nav2/nav2_params.yaml use_sim_time:=True
+ros2 launch nav2_bringup localization_launch.py \
+    map:=$HOME/nvidia-dli-lecture/work/pink_city/pink_city_map.yaml \
+    params_file:=$HOME/nvidia-dli-lecture/18_pinky_nav2/nav2_params.yaml use_sim_time:=True
 ```
 
 - Only the localization part of Nav2 is started. Path planning and control are not started (our node does the driving).

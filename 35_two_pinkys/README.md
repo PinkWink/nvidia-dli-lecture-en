@@ -295,12 +295,14 @@ ros2 launch ~/nvidia-dli-lecture/35_two_pinkys/two_pinky_nav2.launch.py
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-ros2 action send_goal /pinky1/navigate_to_pose nav2_msgs/action/NavigateToPose "{pose: {header: {frame_id: map}, pose: {position: {x: 1.0, y: -2.1}, orientation: {w: 1.0}}}}" &
-ros2 action send_goal /pinky2/navigate_to_pose nav2_msgs/action/NavigateToPose "{pose: {header: {frame_id: map}, pose: {position: {x: 0.0, y: 0.0}, orientation: {w: 1.0}}}}"
+ros2 action send_goal /pinky1/navigate_to_pose nav2_msgs/action/NavigateToPose \
+    "{pose: {header: {frame_id: map}, pose: {position: {x: 1.0, y: -2.1}, orientation: {w: 1.0}}}}" &
+ros2 action send_goal /pinky2/navigate_to_pose nav2_msgs/action/NavigateToPose \
+    "{pose: {header: {frame_id: map}, pose: {position: {x: 0.0, y: 0.0}, orientation: {w: 1.0}}}}"
 ```
 
 - The namespace is also added to the action name: `/pinky1/navigate_to_pose`.
-- The `&` at the end of the first line sends the two commands at the same time. pinky1 goes to the place of pinky2, and pinky2 goes to the place of pinky1.
+- The `&` at the end of the first command sends the two commands at the same time. pinky1 goes to the place of pinky2, and pinky2 goes to the place of pinky1.
 - To do it in RViz2, click with `Nav2 Goal` in each window. Only the robot of that window moves.
 
 ### Result

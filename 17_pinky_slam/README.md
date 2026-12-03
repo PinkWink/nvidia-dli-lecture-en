@@ -25,14 +25,16 @@ git pull
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-ros2 run robot_state_publisher robot_state_publisher --ros-args -p use_sim_time:=true -p robot_description:="$(cat ~/nvidia-dli-lecture/work/pinky_description/urdf/pinky.urdf)"
+ros2 run robot_state_publisher robot_state_publisher --ros-args -p use_sim_time:=true \
+    -p robot_description:="$(cat ~/nvidia-dli-lecture/work/pinky_description/urdf/pinky.urdf)"
 ```
 
 ## 4. Terminal 3: slam_toolbox
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-ros2 launch slam_toolbox online_async_launch.py slam_params_file:=$HOME/nvidia-dli-lecture/17_pinky_slam/mapper_params.yaml use_sim_time:=true
+ros2 launch slam_toolbox online_async_launch.py \
+    slam_params_file:=$HOME/nvidia-dli-lecture/17_pinky_slam/mapper_params.yaml use_sim_time:=true
 ```
 
 ## 5. Terminal 4: RViz2
@@ -71,7 +73,8 @@ Arrived. The robot has been stopped.
 - In terminal 5 (leave slam_toolbox running):
 
 ```bash
-ros2 run nav2_map_server map_saver_cli -f ~/nvidia-dli-lecture/work/pink_city/pink_city_map --ros-args -p use_sim_time:=true
+ros2 run nav2_map_server map_saver_cli -f ~/nvidia-dli-lecture/work/pink_city/pink_city_map \
+    --ros-args -p use_sim_time:=true
 ```
 
 ```text

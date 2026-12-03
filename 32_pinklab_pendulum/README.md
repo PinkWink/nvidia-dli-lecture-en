@@ -226,7 +226,8 @@ Ran 256 pendulums from the hanging pose for 8 seconds. (delay 0 ms, friction x1.
 ### Policies from the middle of training
 
 ```bash
-~/IsaacLab/isaaclab.sh -p 32_pinklab_pendulum/play.py --headless --num_envs 256 --seconds 8 --checkpoint work/pendulum_logs/myfolder/model_100.pt
+~/IsaacLab/isaaclab.sh -p 32_pinklab_pendulum/play.py --headless --num_envs 256 --seconds 8 \
+    --checkpoint work/pendulum_logs/myfolder/model_100.pt
 ```
 
 - A policy is saved every 100 iterations during training. Pick one with `--checkpoint` and evaluate it.

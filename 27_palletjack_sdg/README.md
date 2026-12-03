@@ -68,7 +68,8 @@ Saved: 500 images, 1476 pallet jack boxes, 52 s
 ### 100 Images of the Warehouse without Distractors
 
 ```bash
-~/isaacsim/python.sh 27_palletjack_sdg/make_dataset.py --count 100 --plain --seed 1 --out work/palletjack_dataset/plain
+~/isaacsim/python.sh 27_palletjack_sdg/make_dataset.py --count 100 --plain --seed 1 \
+    --out work/palletjack_dataset/plain
 ```
 
 ```text
@@ -144,7 +145,8 @@ palletjack 0.00 0 0.00 474 48 613 163 0.00 0.00 0.00 0.00 0.00 0.00 0.00
 ```python
 omni.usd.get_context().open_stage(WAREHOUSE)
 
-jacks = rep.create.group([rep.create.from_usd(path, semantics=[("class", "palletjack")], count=2) for path in PALLETJACKS])
+jacks = rep.create.group([rep.create.from_usd(path, semantics=[("class", "palletjack")], count=2)
+                          for path in PALLETJACKS])
 props = None if args.plain else rep.create.group([rep.create.from_usd(path, count=2) for path in DISTRACTORS])
 camera = rep.create.camera(clipping_range=(0.1, 1000000))
 ```

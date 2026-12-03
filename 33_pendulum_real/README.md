@@ -93,7 +93,8 @@ arm_speed = self.arm_speed_command
 
 ```bash
 cd ~/nvidia-dli-lecture
-~/IsaacLab/isaaclab.sh -p 32_pinklab_pendulum/play.py --headless --num_envs 256 --seconds 8 --delay 40 --sensor_noise --checkpoint work/pendulum_logs/myfolder/model_599.pt
+~/IsaacLab/isaaclab.sh -p 32_pinklab_pendulum/play.py --headless --num_envs 256 --seconds 8 \
+    --delay 40 --sensor_noise --checkpoint work/pendulum_logs/myfolder/model_599.pt
 ```
 
 - Give `--checkpoint` the policy trained in Lesson 32.
@@ -166,7 +167,8 @@ Training time: 1670 s
 ### Intermediate policies: delay 40 ms + sensor noise
 
 ```bash
-~/IsaacLab/isaaclab.sh -p 32_pinklab_pendulum/play.py --headless --num_envs 256 --seconds 8 --delay 40 --sensor_noise --checkpoint work/pendulum_logs/myfolder_realistic/model_500.pt
+~/IsaacLab/isaaclab.sh -p 32_pinklab_pendulum/play.py --headless --num_envs 256 --seconds 8 \
+    --delay 40 --sensor_noise --checkpoint work/pendulum_logs/myfolder_realistic/model_500.pt
 ```
 
 | Policy | Pendulums that stood up (out of 256) | Time to stand up (mean) | Farthest arm angle (mean / max) |
