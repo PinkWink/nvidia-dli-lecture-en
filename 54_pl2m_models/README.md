@@ -51,7 +51,7 @@
 ### Terminal: packages
 
 ```bash
-~/yolo_venv/bin/pip install transformers accelerate
+~/yolo_venv/bin/pip install transformers accelerate scipy
 ~/yolo_venv/bin/python -c "import transformers; print(transformers.__version__)"
 ```
 
@@ -60,6 +60,7 @@
 ```
 
 - They are added to the virtual environment of Lesson 28. The version above is the one on the lesson PC.
+- `scipy` is needed when the scene segmentation model (OneFormer) is loaded. Without it that model stops with `OneFormerLoss requires the scipy library`.
 - A model is downloaded the first time it is called. The four add up to about 5 GB (the model you ask in words is 4 GB).
 
 ### Terminals 1 · 2: the simulator
